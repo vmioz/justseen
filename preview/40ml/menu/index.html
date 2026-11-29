@@ -3,6 +3,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="robots" content="noindex, nofollow, noarchive">
+<script>
+(function(){
+  var ok = ['justseensa.com','www.justseensa.com','localhost','127.0.0.1'];
+  if (ok.indexOf(location.hostname) > -1) return;
+  try { window.stop(); } catch (e) {}
+  var d = document, h = d.documentElement;
+  while (h.firstChild) h.removeChild(h.firstChild);
+  h.setAttribute('dir', 'rtl');
+  var hd = d.createElement('head'), bd = d.createElement('bo' + 'dy');
+  hd.innerHTML = '<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">';
+  d.title = 'نسخة معاينة · سين';
+  bd.style.cssText = 'margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0E3B2C;color:#F7F3EC;font-family:system-ui,Tahoma,sans-serif;text-align:center;padding:24px';
+  bd.innerHTML = '<div style="max-width:420px"><div style="font-size:52px;font-weight:800;color:#C29A45;line-height:1">س</div>'
+   + '<h1 style="font-size:22px;margin:18px 0 8px">هذي نسخة معاينة خاصة من «سين»</h1>'
+   + '<p style="opacity:.8;line-height:1.8;margin:0 0 22px">الصفحة تشتغل بس من رابطها الأصلي. للتواصل أو طلب موقع مثلها:</p>'
+   + '<a href="https://justseensa.com" style="display:inline-block;background:#C29A45;color:#0E3B2C;padding:12px 26px;border-radius:999px;font-weight:700;text-decoration:none">justseensa.com</a></div>';
+  h.appendChild(hd); h.appendChild(bd);
+  d.title = 'نسخة معاينة · سين';
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>منيو 40ML</title>
 <meta name="description" content="منيو 40ML فورتي مل، قهوة مختصة في بلجرشي والباحة.">
@@ -186,8 +206,16 @@ svg{display:block}
 .kiosk .foot a{pointer-events:none;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
+<style>
+.seen-preview{position:fixed;z-index:9999;left:12px;bottom:calc(14px + env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:7px;padding:6px 12px 6px 8px;border-radius:999px;background:rgba(14,59,44,.92);color:#F7F3EC;font:500 12px/1.4 system-ui,Tahoma,sans-serif;text-decoration:none;box-shadow:0 8px 24px -10px rgba(0,0,0,.5);direction:rtl;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.seen-preview b{width:22px;height:22px;border-radius:50%;background:#C29A45;color:#0E3B2C;display:grid;place-items:center;font-weight:800;font-size:13px}
+@media (max-width:899px){.seen-preview{bottom:calc(84px + env(safe-area-inset-bottom));font-size:11px}}
+@media print{.seen-preview{display:none!important}}
+</style>
 </head>
 <body>
+<a class="seen-preview" href="https://justseensa.com" target="_blank" rel="noopener"><b>س</b>نسخة معاينة من سين</a>
+
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <symbol id="logo" viewBox="0 0 100 100">
