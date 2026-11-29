@@ -162,3 +162,15 @@ button.cta{font-family:inherit}
   .endcta{padding:20px 16px;border-radius:20px}
   .cartbtn{width:36px;height:36px}
 }
+
+/* موقع متكامل: نموذج حي + متابعة شهرية */
+.demo{margin:6px 0 4px}
+.plans{display:grid;gap:12px;margin:12px 0}
+.pl{display:grid;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.pl>b{font-family:var(--f-head);font-size:17px;color:var(--brand)}
+.pl .pr strong{font-size:30px;font-family:var(--f-head);color:var(--ink)}
+.pl small{color:var(--muted);font-size:13px}
+.pl ul{margin:4px 0 8px;padding:0 18px 0 0;font-size:14.5px;color:var(--ink2)}
+.pl li{padding:2px 0}
+.pl .cta{justify-self:start}
+@media (min-width:720px){.plans{grid-template-columns:minmax(0,420px)}}
