@@ -11,7 +11,7 @@
 <meta property="og:title" content="سلتك وطلبك | سين"><meta property="og:image" content="https://justseensa.com/og-image.jpg"><meta property="og:locale" content="ar_SA">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=202611280031">
+<link rel="stylesheet" href="assets/site.css?v=202611291821">
 <script>document.documentElement.classList.add('js')</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JFNHEZNBXT"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-JFNHEZNBXT');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me"]');if(a)gtag('event','whatsapp_click',{link_text:(a.textContent||'').trim().slice(0,60),page_path:location.pathname});},true);</script>
@@ -43,6 +43,9 @@
 .empty-cart b{display:block;color:var(--ink);font-family:var(--f-head);font-size:17px;margin-bottom:4px}
 .picker-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:6px 0 10px}
 .picker-h b{font-family:var(--f-head);font-size:16px}
+.svc-search{width:100%;margin-bottom:10px;border-radius:999px!important;padding:10px 16px!important}
+.pay-row{display:flex;flex-wrap:wrap;gap:6px;padding-top:10px;border-top:1px dashed var(--line)}
+.pay-tag{font-size:12.5px;font-weight:600;background:var(--bg);border:1px solid var(--line);color:var(--ink2);padding:4px 10px;border-radius:999px}
 .svc-pick{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;max-height:380px;overflow:auto;padding:2px;margin-top:12px}
 .opt{all:unset;cursor:pointer;display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--surface);transition:.2s;box-sizing:border-box}
 .opt:hover{border-color:var(--line2)}
@@ -125,6 +128,8 @@ aside.sum{position:sticky;top:92px;padding:22px;display:flex;flex-direction:colu
 @keyframes sp{to{transform:rotate(360deg)}}
 .alert{background:#FEF3F2;border:1px solid #FECDCA;color:var(--err);border-radius:14px;padding:12px 16px;font-size:14px;margin-top:14px}
 .qinfo{background:var(--gold-soft);border:1px solid #EAD9AE;border-radius:14px;padding:10px 14px;font-size:13px;color:var(--ink2);line-height:1.8}
+.real-note{display:flex;gap:10px;align-items:flex-start;background:#F1F7F3;border:1px solid #C5DFCF;border-right:4px solid var(--brand);border-radius:14px;padding:12px 15px;margin-bottom:16px;font-size:13.8px;color:var(--ink);line-height:1.75}
+.real-note b{color:var(--brand)}
 .topnav{display:flex;gap:4px;margin-inline-start:auto}
 .topnav a{padding:8px 14px;border-radius:999px;text-decoration:none;font-size:14.5px;color:var(--ink2)}
 @media (max-width:560px){.hide-m{display:none}}
@@ -158,6 +163,7 @@ aside.sum{position:sticky;top:92px;padding:22px;display:flex;flex-direction:colu
             <button type="button" class="pick-toggle" id="pickOpen" hidden>＋ أضف خدمة ثانية</button>
             <div id="pickBox">
             <div class="picker-h"><b id="pickTitle">أضف خدمات</b></div>
+            <input type="search" class="inp svc-search" id="svcSearch" placeholder="ابحث عن خدمة… (مثل: سيرة، بحث، عرض، شعار)" autocomplete="off">
             <div class="chips" id="cats"></div>
             <div class="svc-pick" id="pick"></div>
             </div>
@@ -167,6 +173,7 @@ aside.sum{position:sticky;top:92px;padding:22px;display:flex;flex-direction:colu
           <section class="step" data-step="2">
             <h2>تفاصيل الطلب</h2>
             <p class="hint">كل ما كانت التفاصيل أوضح، كان الشغل أدق والسعر أسرع.</p>
+            <div class="real-note"><span>✓</span><div><b>معلومة مهمة:</b> اكتب متطلباتك الحقيقية والدقيقة (الموضوع، عدد الصفحات أو الشرائح، أي شروط خاصة) عشان يطلع شغلك مضبوط من أول مرة بدون تأخير.</div></div>
             <div class="field"><label for="details">وش تحتاج بالضبط؟ *</label><textarea class="inp" id="details" maxlength="4000" required></textarea><small>إذا طلبت أكثر من خدمة، اكتب تفاصيل كل وحدة باختصار.</small></div>
             <div class="field"><label for="fieldOf">التخصص أو المجال</label><input class="inp" id="fieldOf" maxlength="120" placeholder="مثال: إدارة أعمال، معلم رياضيات، مقهى"></div>
             <div class="field">
@@ -197,16 +204,17 @@ aside.sum{position:sticky;top:92px;padding:22px;display:flex;flex-direction:colu
           <section class="step" data-step="3">
             <h2>بياناتك</h2>
             <p class="hint">نستخدمها بس للتواصل معك بخصوص طلبك.</p>
+            <div class="real-note"><span>✓</span><div><b>تأكد إن بياناتك حقيقية وصحيحة:</b> نعتمد على اسمك ورقم الواتساب الصحيح عشان نتواصل معك، نرسل لك المعاينة والملفات، وتقدر تتابع طلبك بسهولة.</div></div>
             <div class="row2">
-              <div class="field"><label for="name">الاسم *</label><input class="inp" id="name" maxlength="80" autocomplete="name" required></div>
-              <div class="field"><label for="phone">رقم الواتساب *</label><input class="inp" id="phone" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx" dir="ltr" style="text-align:right" required><small>نرسل لك السعر والملفات عليه</small></div>
+              <div class="field"><label for="name">الاسم الحقيقي *</label><input class="inp" id="name" maxlength="80" autocomplete="name" placeholder="مثال: محمد العتيبي" required></div>
+              <div class="field"><label for="phone">رقم الواتساب الصحيح *</label><input class="inp" id="phone" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx" dir="ltr" style="text-align:right" required><small>نرسل لك السعر والملفات عليه</small></div>
             </div>
             <div class="row2">
               <div class="field"><label for="email">الإيميل <small>(اختياري)</small></label><input class="inp" id="email" type="email" autocomplete="email" dir="ltr" style="text-align:right"></div>
               <div class="field"><label for="source">من وين عرفتنا؟</label><select class="inp" id="source"><option value="">اختر</option><option>تيك توك</option><option>إكس (تويتر)</option><option>سناب شات</option><option>انستقرام</option><option>بحث قوقل</option><option>صديق أو زميل</option><option>عميل سابق</option><option>غير ذلك</option></select></div>
             </div>
             <div class="field"><label for="cpn">كود الخصم <small>(اختياري)</small></label><div class="cpn-row"><input class="inp" id="cpn" maxlength="30" dir="ltr" style="text-align:right" autocomplete="off" placeholder="إذا عندك كود اكتبه هنا"><button type="button" class="btn btn-ghost" id="cpnGo">تطبيق</button></div><small id="cpnMsg"></small></div>
-            <label class="check"><input type="checkbox" id="agree"><span>أوافق إن الأسعار تبدأ من المبلغ الموضح، ويتأكد السعر النهائي معي على واتساب قبل البدء.</span></label>
+            <label class="check"><input type="checkbox" id="agree"><span>أؤكد إن بياناتي ومتطلباتي حقيقية وصحيحة، وأوافق إن الأسعار تبدأ من المبلغ الموضح ويتأكد السعر النهائي على واتساب قبل البدء.</span></label>
             <p class="err-msg" id="e3" hidden></p>
             <div class="alert" id="sendErr" hidden></div>
           </section>
@@ -239,9 +247,10 @@ aside.sum{position:sticky;top:92px;padding:22px;display:flex;flex-direction:colu
         <div class="qinfo" id="qInfo" hidden>خدمات الأتمتة سعرها حسب نطاق العمل بعد دراسة احتياجك، واشتراكات الأدوات ورسوم الرسائل إن وجدت تُحسب بشكل منفصل.</div>
         <ul>
           <li>3 تعديلات مجانية على كل خدمة</li>
-          <li>من 100 ر.س وفوق: نص عربون والباقي بعد المعاينة</li>
+          <li>أقل من 100 ر.س كامل قبل البدء · ومن 100 وفوق نص عربون والباقي بعد المعاينة</li>
           <li>ملفاتك وبياناتك سرّية</li>
         </ul>
+        <div class="pay-row"><span class="pay-tag">طرق الدفع:</span><span class="pay-tag">تحويل بنكي</span><span class="pay-tag">برق</span></div>
         <p class="wa">تفضّل تكلمنا مباشرة؟ <a class="waLink" target="_blank" rel="noopener" href="#">واتساب</a></p>
       </aside>
     </div>
@@ -249,10 +258,10 @@ aside.sum{position:sticky;top:92px;padding:22px;display:flex;flex-direction:colu
 </main>
 <div class="toast" id="toast"></div>
 
-<script src="assets/config.js?v=202611280031"></script>
-<script src="assets/catalog.js?v=202611280031"></script>
-<script src="assets/details.js?v=202611280031"></script>
-<script src="assets/cart.js?v=202611280031"></script>
+<script src="assets/config.js?v=202611291821"></script>
+<script src="assets/catalog.js?v=202611291821"></script>
+<script src="assets/details.js?v=202611291821"></script>
+<script src="assets/cart.js?v=202611291821"></script>
 <script>
 (()=>{
 const $=s=>document.querySelector(s), S=window.SEEN, C=S.cart, DB=S.dbReady();
@@ -279,9 +288,11 @@ const items=()=>C.items().map(x=>({...x,s:byId(x.id)})).filter(x=>x.s);
 const cats=[['all','الكل'],...Object.entries(S.CATS).map(([k,c])=>[k,c[0]]),['pkg','الباقات']];
 $('#cats').innerHTML=cats.map(([k,n])=>`<button type="button" class="chip${k==='all'?' on':''}" data-c="${k}">${n}</button>`).join('');
 $('#cats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;curCat=b.dataset.c;document.querySelectorAll('#cats .chip').forEach(c=>c.classList.toggle('on',c===b));renderPick();});
+let svcQ='';
+$('#svcSearch').addEventListener('input',e=>{svcQ=e.target.value.trim().toLowerCase();renderPick();});
 function renderPick(){
-  const list=ALL.filter(s=>curCat==='all'||s.cat===curCat||s.id==='custom');
-  $('#pick').innerHTML=list.map(s=>`<button type="button" role="checkbox" class="opt${s.pkg?' pkg':''}" data-id="${s.id}" aria-checked="${C.has(s.id)}"><i>${S.svg(s.icon)}</i><span class="tx"><b>${esc(s.name)}</b><small>${priceLabel(s)}</small></span><span class="ck">✓</span></button>`).join('');
+  const list=ALL.filter(s=>(curCat==='all'||s.cat===curCat||s.id==='custom')&&(!svcQ||(s.name+' '+(s.desc||'')).toLowerCase().includes(svcQ)));
+  $('#pick').innerHTML=list.length?list.map(s=>`<button type="button" role="checkbox" class="opt${s.pkg?' pkg':''}" data-id="${s.id}" aria-checked="${C.has(s.id)}"><i>${S.svg(s.icon)}</i><span class="tx"><b>${esc(s.name)}</b><small>${priceLabel(s)}</small></span><span class="ck">✓</span></button>`).join(''):'<p style="grid-column:1/-1;text-align:center;color:var(--muted);padding:16px">ما لقينا خدمة بهالاسم — جرّب كلمة ثانية أو اختر «طلب خاص»</p>';
 }
 $('#pick').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const id=b.dataset.id;
   const wasEmpty=!items().length;
@@ -446,6 +457,6 @@ renderAll(); setWhen('asap');
 const preC=new URLSearchParams(location.search).get('coupon'); if(preC){ $('#cpn').value=preC; applyCpn(preC); }
 })();
 </script>
-<script src="assets/stats.js?v=202611280031" defer></script>
+<script src="assets/stats.js?v=202611291821" defer></script>
 </body>
 </html>
