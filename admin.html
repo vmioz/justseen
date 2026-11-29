@@ -61,6 +61,7 @@ body{background:#F3EFE7}
 .rv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
 .empty{text-align:center;color:var(--muted);padding:40px}
 .pwbox{position:relative}.pwbox .inp{padding-left:52px}.eye{position:absolute;left:6px;top:50%;transform:translateY(-50%);border:0;background:none;font-size:20px;width:44px;height:44px;cursor:pointer;border-radius:10px}.linkbtn{display:block;margin:14px auto 0;border:0;background:none;color:var(--muted);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;padding:8px}.okmsg{background:#ECFDF3;border:1px solid #ABEFC6;color:#067647;border-radius:14px;padding:12px 16px;font-size:14px;margin-top:12px}
+.rv-new{border-color:var(--gold)!important;box-shadow:0 0 0 2px rgba(203,182,130,.35)}
 .alert{background:#FEF3F2;border:1px solid #FECDCA;color:var(--err);border-radius:14px;padding:12px 16px;font-size:14px;margin-top:12px}
 .cp-form{display:grid;grid-template-columns:1.3fr .7fr .9fr .7fr auto;gap:10px;align-items:end;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
 .cp-form .field{margin:0}
@@ -184,8 +185,8 @@ function shell(){
   document.getElementById('lo').onclick=async()=>{await sb.auth.signOut();loginView();};
   document.getElementById('rf').onclick=()=>load().then(()=>toast('تم التحديث'));
   const bell=document.getElementById('bell');
-  if('Notification' in window && Notification.permission!=='granted'){ bell.hidden=false; bell.onclick=async()=>{ const r=await Notification.requestPermission(); if(r==='granted'){bell.hidden=true; toast('تمام، بيوصلك تنبيه مع كل طلب جديد');} else toast('التنبيهات مقفلة من المتصفح'); }; }
-  document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;tab=b.dataset.t;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));render();};
+  if('Notification' in window && Notification.permission!=='granted'){ bell.hidden=false; bell.onclick=async()=>{ const r=await Notification.requestPermission(); if(r==='granted'){bell.hidden=true; toast('تمام، بيوصلك تنبيه مع كل طلب وتقييم جديد');} else toast('التنبيهات مقفلة من المتصفح'); }; }
+  document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;goTab(b.dataset.t);};
 }
 function ding(){ try{ const a=new (window.AudioContext||window.webkitAudioContext)(); [880,1320].forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain(); o.frequency.value=f; o.connect(g); g.connect(a.destination); g.gain.setValueAtTime(.15,a.currentTime+i*.18); g.gain.exponentialRampToValueAtTime(.001,a.currentTime+i*.18+.3); o.start(a.currentTime+i*.18); o.stop(a.currentTime+i*.18+.3);}); }catch(e){} }
 const visits=ph=>ORD.filter(x=>x.phone===ph).length;
@@ -193,6 +194,11 @@ const normPhone=v=>{let d=String(v||'').replace(/\D/g,''); if(/^05\d{8}$/.test(d
 const autoPrice=o=>{ if(o.price!=null&&o.price!=='') return +o.price; if(o.est_total!=null&&+o.est_total>0){ return o.discount_pct?Math.round(+o.est_total*(100-+o.discount_pct)/100):+o.est_total; } return null; };
 const reviewed=code=>REV.some(r=>r.order_code===code);
 const deliveredAt=o=>new Date(o.delivered_at||o.updated_at||o.created_at).getTime();
+const RVK='seen-rev-seen';
+const rvSeen=()=>{let v=null;try{v=localStorage.getItem(RVK)}catch(e){} return v?+v:Date.now()-3*864e5;};
+const rvNew=()=>{const t=rvSeen();return REV.filter(r=>new Date(r.created_at).getTime()>t);};
+const rvMark=()=>{try{localStorage.setItem(RVK,String(Date.now()))}catch(e){}};
+let rvAlerted=new Set();
 const noReview=()=>ORD.filter(o=>o.status==='delivered'&&!reviewed(o.code)&&Date.now()-deliveredAt(o)>2*864e5);
 async function load(){
   const since=new Date(Date.now()-30*864e5).toISOString();
@@ -206,6 +212,10 @@ async function load(){
   if(fresh.length){ const msg=`وصل ${fresh.length===1?'طلب جديد':fresh.length+' طلبات جديدة'} 🔔`; toast(msg); ding();
     try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}
     try{ if('Notification' in window&&Notification.permission==='granted') fresh.forEach(o=>{ const n=new Notification('طلب جديد في سين',{body:`${o.code} · ${o.service_name}\n${o.customer_name}`,icon:'logo.png',tag:o.code}); n.onclick=()=>{window.focus();openOrder(o.id);}; }); }catch(e){} }
+  const fr=rvNew().filter(r=>!rvAlerted.has(r.id));
+  if(fr.length){ fr.forEach(r=>rvAlerted.add(r.id)); if(!fresh.length){ ding(); try{navigator.vibrate&&navigator.vibrate(200)}catch(e){} }
+    toast(fr.length===1?`⭐ تقييم جديد من ${fr[0].name}`:`⭐ ${fr.length} تقييمات جديدة`);
+    try{ if('Notification' in window&&Notification.permission==='granted') fr.forEach(r=>{ const n=new Notification(`⭐ تقييم جديد · ${'★'.repeat(r.rating)}`,{body:`${r.name} · ${r.service_name||''}\n${(r.body||'').slice(0,120)}`,icon:'logo.png',tag:'rv-'+r.id}); n.onclick=()=>{window.focus();goTab('reviews');}; }); }catch(e){} }
   const nn=ORD.filter(x=>x.status==='new').length, ne=document.getElementById('newN'); if(ne){ne.hidden=!nn; ne.textContent=nn;} document.title=nn?`(${nn}) لوحة سين`:'لوحة سين'; stats(); render();
 }
 function stats(){
@@ -218,8 +228,9 @@ function stats(){
     ['طلبات جديدة',c('new'),'تحتاج رد'],['قيد العمل',c('paid')+c('in_progress')+c('review'),'مدفوعة أو قيد التنفيذ'],
     ['طلبات الشهر',month.length,`${month.filter(o=>o.status==='delivered').length} تم تسليمها`],['دخل الشهر',income.toLocaleString('ar-SA'),'ر.س مدفوعة'],['متبقي للتحصيل',due.toLocaleString('ar-SA'),'ر.س']
   ].map(([a,b,c])=>`<div class="stat"><small>${a}</small><b>${b}</b><em>${c}</em></div>`).join('');
-  const wk=Date.now()-7*864e5, pend=REV.filter(r=>new Date(r.created_at).getTime()>wk).length, n=document.getElementById('rvN'); n.hidden=!pend; n.textContent=pend; n.title='تقييمات آخر 7 أيام';
+  const pend=tab==='reviews'?0:rvNew().length, n=document.getElementById('rvN'); n.hidden=!pend; n.textContent=pend; n.title='تقييمات جديدة ما شفتها';
 }
+function goTab(t){tab=t;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x.dataset.t===t));render();}
 function render(){ ({orders:renderOrders,customers:renderCustomers,visits:renderVisits,checks:renderChecks,stats:renderStats,coupons:renderCoupons,links:renderLinks,reviews:renderReviews})[tab](); }
 function renderStats(){
   const now=new Date(), d30=Date.now()-30*864e5, ok=o=>o.status!=='cancelled';
@@ -506,7 +517,8 @@ async function openOrder(id, upFeedback){
     if(fl) fl.innerHTML=error?esc(error.message):(data||[]).map(f=>f.signedUrl?`<a href="${f.signedUrl}" target="_blank" rel="noopener">${esc(f.path.split('/').pop())}</a>`:`<span>${esc(f.path)}</span>`).join(''); }
 }
 function renderReviews(){
-  document.getElementById('body').innerHTML=REV.length?`<div class="rv-grid">${REV.map(r=>`<div class="rv-card"><div style="display:flex;justify-content:space-between"><b>${esc(r.name)}</b><span style="color:var(--gold)">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</span></div><small style="color:var(--muted)">${esc(r.service_name||'')} · ${d(r.created_at)} ${r.order_code?`· <code dir="ltr">${esc(r.order_code)}</code>`:''}</small><p style="margin:0">${esc(r.body)}</p>
+  const nw=new Set(rvNew().map(r=>r.id)); rvMark(); const rb=document.getElementById('rvN'); if(rb) rb.hidden=true;
+  document.getElementById('body').innerHTML=REV.length?`<div class="rv-grid">${REV.map(r=>`<div class="rv-card${nw.has(r.id)?' rv-new':''}"><div style="display:flex;justify-content:space-between"><b>${nw.has(r.id)?'<span class="pill" style="background:var(--gold);margin-inline-end:6px">جديد</span>':''}${esc(r.name)}</b><span style="color:var(--gold)">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</span></div><small style="color:var(--muted)">${esc(r.service_name||'')} · ${d(r.created_at)} ${r.order_code?`· <code dir="ltr">${esc(r.order_code)}</code>`:''}</small><p style="margin:0">${esc(r.body)}</p>
     <div style="display:flex;gap:8px">${!r.approved?`<span class="pill" style="background:#6b7280">مخفي</span>`:''}${r.approved?`<span class="pill" style="background:var(--ok)">ظاهر في الموقع</span><button class="btn btn-ghost btn-sm" data-h="${r.id}">إخفاء</button>`:`<button class="btn btn-primary btn-sm" data-a="${r.id}">إظهار في الموقع</button>`}<button class="btn btn-ghost btn-sm" data-x="${r.id}" style="color:var(--err)">حذف</button></div></div>`).join('')}</div>`:`<div class="empty">ما فيه تقييمات للحين. لما تسلّم طلب أرسل للعميل رسالة «تم التسليم + طلب تقييم» من صفحة الطلب. تقييم العميل يظهر في الموقع على طول، وتقدر تخفي أي تقييم من هنا.</div>`;
   document.getElementById('body').onclick=async e=>{const a=e.target.closest('[data-a],[data-h],[data-x]'); if(!a) return; const id=a.dataset.a||a.dataset.h||a.dataset.x;
     if(a.dataset.x){ if(!confirm('حذف التقييم؟')) return; await sb.from('reviews').delete().eq('id',id); REV=REV.filter(r=>r.id!==id); }
