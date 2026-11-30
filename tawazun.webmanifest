@@ -1,0 +1,17 @@
+{
+  "name": "توازن",
+  "short_name": "توازن",
+  "description": "توازن: يومك ونفسك وعبادتك وجسمك وأمورك",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/tawazun.html",
+  "scope": "/tawazun.html",
+  "display": "standalone",
+  "background_color": "#0b0c11",
+  "theme_color": "#0b0c11",
+  "icons": [
+    {"src": "/tawazun-icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/tawazun-icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "/tawazun-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
