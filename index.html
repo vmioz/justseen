@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="works/cv-ats-ar-thumb.webp" fetchpriority="high">
-<link rel="stylesheet" href="assets/site.css?v=202611291821">
+<link rel="stylesheet" href="assets/site.css?v=202612051408">
 <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('seen-lang')==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr'}}catch(e){}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JFNHEZNBXT"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-JFNHEZNBXT');
@@ -79,6 +79,8 @@ html[dir="ltr"] .marquee .track{animation-name:mq-l}@keyframes mq-l{to{transform
 
 /* لمن نخدم */
 .aud{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.nav a{white-space:nowrap}
+@media (min-width:981px) and (max-width:1400px){.nav{gap:2px}.nav a{padding:8px 10px;font-size:14px}.nav a[href="track.html"]{display:none}}
 .aud button{all:unset;cursor:pointer;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px 18px;display:flex;flex-direction:column;gap:12px;transition:transform .25s var(--ease),border-color .25s,box-shadow .25s}
 .aud button:hover{transform:translateY(-4px);border-color:var(--line2);box-shadow:var(--shadow)}
 .aud i{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--bg2);color:var(--brand)}
@@ -301,6 +303,7 @@ html[dir="ltr"] .marquee .track{animation-name:mq-l}@keyframes mq-l{to{transform
       <a href="#how" data-en="How it works">كيف نعمل</a>
       <a href="#automation" data-en="Automation">الأتمتة</a>
       <a href="#packages" data-en="Packages">الباقات</a>
+      <a href="business.html" data-en="For companies">للشركات</a>
       <a href="#creds" data-en="About">من نحن</a>
       <a href="#faq" data-en="FAQ">الأسئلة</a>
       <a href="track.html" data-en="Track order">تتبّع طلبك</a>
@@ -536,10 +539,10 @@ html[dir="ltr"] .marquee .track{animation-name:mq-l}@keyframes mq-l{to{transform
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="assets/config.js?v=202611291821"></script>
-<script src="assets/catalog.js?v=202612051345"></script>
-<script src="assets/cart.js?v=202611291821"></script>
-<script src="assets/samples.js?v=202611291821"></script>
+<script src="assets/config.js?v=202612051408"></script>
+<script src="assets/catalog.js?v=202612051408"></script>
+<script src="assets/cart.js?v=202612051408"></script>
+<script src="assets/samples.js?v=202612051408"></script>
 <script>
 (()=>{
 const $=s=>document.querySelector(s), S=window.SEEN;
@@ -593,9 +596,9 @@ function renderServices(){
     return `<article class="svc"><div class="top"><span class="ic">${ICO(s.icon)}</span>${tag}</div>
       <h3>${nm}</h3><p>${ds}</p>
       ${s.sample?`<button class="sample" data-sample="${s.sample}">${ICO('eye')} ${t('شوف نموذج','See a sample')}</button>`:''}
-      <div class="foot">${s.quote?`<span class="price"><b style="font-size:15px">${t('حسب نطاق العمل','Scoped quote')}</b></span>`:`<span class="price">${t('يبدأ من','From')}<b>${S.dp(s.price)}</b>${t('ر.س','SAR')}${S.DISCOUNT?` <s>${s.price}</s>`:''}</span>`}
+      <div class="foot">${s.quote?`<span class="price"><b style="font-size:15px">${t('حسب نطاق العمل','Scoped quote')}</b></span>`:`<span class="price">${t('يبدأ من','From')}<b>${s.nodisc?s.price:S.dp(s.price)}</b>${t('ر.س','SAR')}${S.DISCOUNT&&!s.nodisc?` <s>${s.price}</s>`:''}</span>`}
       <span class="acts">${s.page?`<a class="more" href="${s.page}">${t('التفاصيل','Details')}</a>`:''}<button class="btn btn-primary btn-sm" data-add="${s.id}">${s.quote?t('اطلب','Request'):t('أضف للسلة','Add to cart')}</button></span></div></article>`;
-  }).join(''):`<p class="empty">${t('ما لقينا خدمة بهالاسم، اكتب لنا طلبك ونشوفه','No match. Tell us what you need and we will check')} <a href="order.html">${t('من هنا','here')}</a></p>`;
+  }).join('')+`<article class="svc custom"><div class="top"><span class="ic">${ICO('sparkle')}</span><span class="tag new">${t('حسب طلبك','Custom')}</span></div><h3>${t('طلب خاص','Custom request')}</h3><p>${t('تحتاج خدمة مو موجودة هنا؟ اكتب لنا وش تبي، ونرسل لك السعر قبل أي التزام.','Need something not listed? Tell us what you need and we will send you a price before you commit.')}</p><div class="foot"><span class="price"><b style="font-size:15px">${t('نسعّره لك','We quote it')}</b></span><span class="acts"><a class="btn btn-primary btn-sm" href="order.html?s=custom">${t('اطلبها','Request it')}</a></span></div></article>`:`<p class="empty">${t('ما لقينا خدمة بهالاسم، اكتب لنا طلبك ونشوفه','No match. Tell us what you need and we will check')} <a href="order.html">${t('من هنا','here')}</a></p>`;
   const mb=$('#moreBtn'); mb.hidden=!(lim||(showAll&&cur==='all'&&!query&&list.length>FIRST));
   mb.textContent=lim?t(`عرض كل الخدمات (${list.length})`,`Show all services (${list.length})`):t('عرض أقل','Show less');
 }
@@ -632,11 +635,23 @@ $('#credDoc').addEventListener('click',e=>openLb([{img:'freelance-doc',noOrder:1
 
 /* ===== الباقات ===== */
 function renderPkgs(){
-  $('#pkgs').innerHTML=S.PACKAGES.map(p=>{const nm=L==='en'?p.en[0]:p.name, items=L==='en'?p.en[1]:p.items;
+  const cards=S.PACKAGES.map(p=>{const nm=L==='en'?p.en[0]:p.name, items=L==='en'?p.en[1]:p.items;
     return `<div class="pkg${p.hot?' feat':''}">${p.hot?`<span class="tag ribbon">${t('الأكثر طلبًا','Best seller')}</span>`:p.isNew?`<span class="tag new ribbon">${t('جديد','New')}</span>`:''}
     <h3>${nm}</h3><div class="pr">${p.from?`<span>${t('تبدأ من','From')}</span>`:''}<b>${p.price}</b><span>${t('ر.س','SAR')}</span>${p.was?`<s>${p.was}</s>`:''}</div>${p.was?`<span class="save">${t('وفّر','Save')} ${p.was-p.price} ${t('ر.س','SAR')}</span>`:''}
     <ul>${items.map(i=>`<li>${ICO('check')}<span>${i}</span></li>`).join('')}</ul>
-    <a class="btn ${p.hot?'btn-gold':'btn-primary'}" href="order.html?s=${p.id}">${t('اطلب الباقة','Order package')}</a>${p.page?`<a class="det" href="${p.page}">${t('تفاصيل الباقة','Package details')}</a>`:''}</div>`;}).join('');
+    <a class="btn ${p.hot?'btn-gold':'btn-primary'}" href="order.html?s=${p.id}">${t('اطلب الباقة','Order package')}</a>${p.page?`<a class="det" href="${p.page}">${t('تفاصيل الباقة','Package details')}</a>`:''}</div>`;});
+  const fw=S.SERVICES.find(s=>s.id==='full-website');
+  if(fw){
+    const pr=S.dp(fw.price), save=fw.price-pr;
+    const fwItems=L==='en'
+      ?['Custom-branded multi-section website','Menu, branches with live hours, offers & reviews','Domain in your name (first year free) + hosting','Google Maps, Instagram & WhatsApp integration','Bonus: QR digital menu + print-ready table card']
+      :['تصميم بهوية مشروعك وعدة أقسام','منيو وفروع بدوام حي وعروض وتقييمات','دومين باسمك مجانًا لأول سنة مع التشغيل','ربط خرائط قوقل والانستقرام وواتساب','هدية: منيو باركود وكرت طاولة'];
+    cards.push(`<div class="pkg"><span class="tag new ribbon">${t('جديد · للمشاريع','New · For business')}</span>
+    <h3>${L==='en'?fw.en[0]:fw.name}</h3><div class="pr"><b>${pr}</b><span>${t('ر.س','SAR')}</span>${save?`<s>${fw.price}</s>`:''}</div><span class="save">${save?`${t('وفّر','Save')} ${save} ${t('ر.س','SAR')}`:t('شامل الدومين ومنيو باركود','Domain & QR menu included')}</span>
+    <ul>${fwItems.map(i=>`<li>${ICO('check')}<span>${i}</span></li>`).join('')}</ul>
+    <a class="btn btn-primary" href="order.html?s=full-website">${t('اطلب الموقع','Order website')}</a><a class="det" href="full-website.html">${t('تفاصيل الخدمة والنموذج الحي','Details & live demo')}</a></div>`);
+  }
+  $('#pkgs').innerHTML=cards.join('');
 }
 
 /* ===== التقييمات من قاعدة البيانات ===== */
@@ -671,6 +686,6 @@ function renderAll(){ renderPromo(); setWa(); renderMarquee(); renderAud(); rend
 applyLang(); observe(); loadReviews();
 })();
 </script>
-<script src="assets/stats.js?v=202611291821" defer></script>
+<script src="assets/stats.js?v=202612051408" defer></script>
 </body>
 </html>

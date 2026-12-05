@@ -11,7 +11,7 @@
 <meta property="og:title" content="سلتك وطلبك | سين"><meta property="og:image" content="https://justseensa.com/og-image.jpg"><meta property="og:locale" content="ar_SA">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=202611291821">
+<link rel="stylesheet" href="assets/site.css?v=202612051408">
 <script>document.documentElement.classList.add('js')</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JFNHEZNBXT"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-JFNHEZNBXT');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me"]');if(a)gtag('event','whatsapp_click',{link_text:(a.textContent||'').trim().slice(0,60),page_path:location.pathname});},true);</script>
@@ -258,10 +258,10 @@ aside.sum{position:sticky;top:92px;padding:22px;display:flex;flex-direction:colu
 </main>
 <div class="toast" id="toast"></div>
 
-<script src="assets/config.js?v=202611291821"></script>
-<script src="assets/catalog.js?v=202612051345"></script>
-<script src="assets/details.js?v=202611291821"></script>
-<script src="assets/cart.js?v=202611291821"></script>
+<script src="assets/config.js?v=202612051408"></script>
+<script src="assets/catalog.js?v=202612051408"></script>
+<script src="assets/details.js?v=202612051408"></script>
+<script src="assets/cart.js?v=202612051408"></script>
 <script>
 (()=>{
 const $=s=>document.querySelector(s), S=window.SEEN, C=S.cart, DB=S.dbReady();
@@ -276,11 +276,12 @@ if(!DB){$('#drop').hidden=true;$('#noUpload').hidden=false;}
 
 /* الأسعار: الخدمات بعد الخصم، والباقات بدون خصم */
 const baseOf=(s,tier)=>s.tiers&&tier?(s.tiers.find(x=>x[0]===tier)||s.tiers[0])[2]:s.price;
-const unit=(s,tier)=>s.quote?null:s.pkg?s.price:S.dp(baseOf(s,tier));
+const unit=(s,tier)=>s.quote?null:s.pkg?s.price:s.nodisc?baseOf(s,tier):S.dp(baseOf(s,tier));
+const disc=s=>S.DISCOUNT&&!s.nodisc&&!s.pkg;
 function priceLabel(s){
   if(s.quote) return s.id==='custom'?s.desc:'حسب نطاق العمل';
   if(s.pkg) return s.was?`${s.price} ر.س بدل ${s.was}`:`تبدأ من ${s.price} ر.س`;
-  return `يبدأ من ${S.dp(s.price)} ر.س${S.DISCOUNT?` <s>${s.price}</s>`:''}`;
+  return `يبدأ من ${s.nodisc?s.price:S.dp(s.price)} ر.س${disc(s)?` <s>${s.price}</s>`:''}`;
 }
 const items=()=>C.items().map(x=>({...x,s:byId(x.id)})).filter(x=>x.s);
 
@@ -306,8 +307,8 @@ function renderCart(){
   const it=items(); syncPick();
   $('#emptyCart').hidden=!!it.length;
   $('#pickTitle').textContent=it.length?'تبي تضيف خدمة ثانية؟':'اختر الخدمات';
-  $('#cartList').innerHTML=it.map(({s,tier})=>`<div class="ci"><i>${S.svg(s.icon)}</i><div class="tx"><b>${esc(s.name)}</b><small>${s.tiers?`${unit(s,tier)} ر.س${S.DISCOUNT?` <s>${baseOf(s,tier)}</s>`:''}`:priceLabel(s)}</small>
-    ${s.tiers?`<div><select data-tier="${s.id}" aria-label="المستوى">${s.tiers.map(([a,,p])=>`<option value="${esc(a)}"${a===tier?' selected':''}>${esc(a)} · ${S.dp(p)} ر.س</option>`).join('')}</select></div>`:''}</div>
+  $('#cartList').innerHTML=it.map(({s,tier})=>`<div class="ci"><i>${S.svg(s.icon)}</i><div class="tx"><b>${esc(s.name)}</b><small>${s.tiers?`${unit(s,tier)} ر.س${disc(s)?` <s>${baseOf(s,tier)}</s>`:''}`:priceLabel(s)}</small>
+    ${s.tiers?`<div><select data-tier="${s.id}" aria-label="المستوى">${s.tiers.map(([a,,p])=>`<option value="${esc(a)}"${a===tier?' selected':''}>${esc(a)} · ${s.nodisc?p:S.dp(p)} ر.س</option>`).join('')}</select></div>`:''}</div>
     <button type="button" class="rm" data-rm="${s.id}" aria-label="حذف">✕</button></div>`).join('');
 }
 $('#cartList').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b){C.remove(b.dataset.rm);renderAll();}});
@@ -451,12 +452,13 @@ function showDone(code){
 $('#copy').addEventListener('click',()=>{navigator.clipboard&&navigator.clipboard.writeText($('#code').textContent).then(()=>toast('تم نسخ رقم الطلب'));});
 
 /* بدء */
-const pre=new URLSearchParams(location.search).get('s');
-if(pre&&byId(pre)&&!C.has(pre)){const s=byId(pre); C.add(pre, s.tiers?s.tiers[0][0]:null);}
+const pre=new URLSearchParams(location.search).get('s'), preT=new URLSearchParams(location.search).get('tier');
+if(pre&&byId(pre)){const s=byId(pre), tt=s.tiers?(s.tiers.find(x=>x[0]===preT)||s.tiers[0])[0]:null; if(!C.has(pre)) C.add(pre, tt); else if(s.tiers&&preT) C.setTier(pre, tt);}
+C.items().forEach(x=>{const s=byId(x.id); if(s&&s.tiers&&!x.tier) C.setTier(x.id, s.tiers[0][0]);});
 renderAll(); setWhen('asap');
 const preC=new URLSearchParams(location.search).get('coupon'); if(preC){ $('#cpn').value=preC; applyCpn(preC); }
 })();
 </script>
-<script src="assets/stats.js?v=202611291821" defer></script>
+<script src="assets/stats.js?v=202612051408" defer></script>
 </body>
 </html>

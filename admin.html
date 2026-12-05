@@ -10,7 +10,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=202611291821">
+<link rel="stylesheet" href="assets/site.css?v=202612051408">
 <style>
 body{background:#F3EFE7}
 .bar{background:var(--ink);color:#fff;position:sticky;top:0;z-index:30;padding-top:env(safe-area-inset-top)}
@@ -114,8 +114,8 @@ pre.sql{background:var(--ink);color:#E2C27E;padding:12px;border-radius:12px;dire
 <body>
 <div id="app"></div>
 <div class="toast" id="toast"></div>
-<script src="assets/config.js?v=202611291821"></script>
-<script src="assets/catalog.js?v=202612051345"></script>
+<script src="assets/config.js?v=202612051408"></script>
+<script src="assets/catalog.js?v=202612051408"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 (async()=>{
@@ -336,7 +336,7 @@ function newOrder(pre={}){
   document.getElementById('cx').onclick=close; dw.onclick=e=>{if(e.target===dw)close();};
   document.getElementById('nSvc').onchange=e=>{const sid=e.target.value; document.getElementById('nOtherW').hidden=sid!=='other';
     const sv=svcs.find(x=>x.id===sid); const np=document.getElementById('nPrice');
-    if(sv&&!sv.quote&&sv.price){ const p=(S.PACKAGES||[]).some(x=>x.id===sv.id)?sv.price:S.dp(sv.price); np.value=p; } else if(sid==='other'||!sv){ np.value=''; } };
+    if(sv&&!sv.quote&&sv.price){ const p=((S.PACKAGES||[]).some(x=>x.id===sv.id)||sv.nodisc)?sv.price:S.dp(sv.price); np.value=p; } else if(sid==='other'||!sv){ np.value=''; } };
   document.getElementById('nf').onsubmit=async e=>{e.preventDefault(); const v=id=>document.getElementById(id).value.trim();
     const ph=normPhone(v('nPhone')), sid=v('nSvc'), sv=svcs.find(x=>x.id===sid), sname=sid==='other'?v('nOther'):(sv&&sv.name);
     if(!/^\d{9,15}$/.test(ph)) return toast('رقم الجوال غير صحيح'); if(!sname) return toast('اختر الخدمة'); if(v('nDet').length<3) return toast('اكتب التفاصيل');
