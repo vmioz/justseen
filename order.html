@@ -259,7 +259,7 @@ aside.sum{position:sticky;top:92px;padding:22px;display:flex;flex-direction:colu
 <div class="toast" id="toast"></div>
 
 <script src="assets/config.js?v=202611291821"></script>
-<script src="assets/catalog.js?v=202611291821"></script>
+<script src="assets/catalog.js?v=202612051345"></script>
 <script src="assets/details.js?v=202611291821"></script>
 <script src="assets/cart.js?v=202611291821"></script>
 <script>
@@ -279,7 +279,7 @@ const baseOf=(s,tier)=>s.tiers&&tier?(s.tiers.find(x=>x[0]===tier)||s.tiers[0])[
 const unit=(s,tier)=>s.quote?null:s.pkg?s.price:S.dp(baseOf(s,tier));
 function priceLabel(s){
   if(s.quote) return s.id==='custom'?s.desc:'حسب نطاق العمل';
-  if(s.pkg) return `${s.price} ر.س بدل ${s.was}`;
+  if(s.pkg) return s.was?`${s.price} ر.س بدل ${s.was}`:`تبدأ من ${s.price} ر.س`;
   return `يبدأ من ${S.dp(s.price)} ر.س${S.DISCOUNT?` <s>${s.price}</s>`:''}`;
 }
 const items=()=>C.items().map(x=>({...x,s:byId(x.id)})).filter(x=>x.s);

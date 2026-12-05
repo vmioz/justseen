@@ -537,7 +537,7 @@ html[dir="ltr"] .marquee .track{animation-name:mq-l}@keyframes mq-l{to{transform
 <div class="toast" id="toast"></div>
 
 <script src="assets/config.js?v=202611291821"></script>
-<script src="assets/catalog.js?v=202611291821"></script>
+<script src="assets/catalog.js?v=202612051345"></script>
 <script src="assets/cart.js?v=202611291821"></script>
 <script src="assets/samples.js?v=202611291821"></script>
 <script>
@@ -634,7 +634,7 @@ $('#credDoc').addEventListener('click',e=>openLb([{img:'freelance-doc',noOrder:1
 function renderPkgs(){
   $('#pkgs').innerHTML=S.PACKAGES.map(p=>{const nm=L==='en'?p.en[0]:p.name, items=L==='en'?p.en[1]:p.items;
     return `<div class="pkg${p.hot?' feat':''}">${p.hot?`<span class="tag ribbon">${t('الأكثر طلبًا','Best seller')}</span>`:p.isNew?`<span class="tag new ribbon">${t('جديد','New')}</span>`:''}
-    <h3>${nm}</h3><div class="pr"><b>${p.price}</b><span>${t('ر.س','SAR')}</span><s>${p.was}</s></div><span class="save">${t('وفّر','Save')} ${p.was-p.price} ${t('ر.س','SAR')}</span>
+    <h3>${nm}</h3><div class="pr">${p.from?`<span>${t('تبدأ من','From')}</span>`:''}<b>${p.price}</b><span>${t('ر.س','SAR')}</span>${p.was?`<s>${p.was}</s>`:''}</div>${p.was?`<span class="save">${t('وفّر','Save')} ${p.was-p.price} ${t('ر.س','SAR')}</span>`:''}
     <ul>${items.map(i=>`<li>${ICO('check')}<span>${i}</span></li>`).join('')}</ul>
     <a class="btn ${p.hot?'btn-gold':'btn-primary'}" href="order.html?s=${p.id}">${t('اطلب الباقة','Order package')}</a>${p.page?`<a class="det" href="${p.page}">${t('تفاصيل الباقة','Package details')}</a>`:''}</div>`;}).join('');
 }

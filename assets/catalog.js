@@ -146,7 +146,16 @@ SEEN.PACKAGES = [
    en:['Teacher Package',['Teacher portfolio by review criteria','Automatic gradebook','School activity report with your school branding','3 free revisions']]},
   {id:'pkg-launch',page:'launch-package.html',name:'باقة انطلاقة مشروع',price:549,was:716,isNew:true,
    items:['تصميم شعار بأكثر من فكرة','بروفايل الشركة','صفحة هبوط تستقبل الطلبات','خطة محتوى لأول شهر'],
-   en:['Business Launch Package',['Logo with several concepts','Company profile','Landing page that takes orders','First-month content plan']]}
+   en:['Business Launch Package',['Logo with several concepts','Company profile','Landing page that takes orders','First-month content plan']]},
+  {id:'pkg-biz-social',page:'business-social-package.html',name:'باقة الحضور الرقمي للشركات',price:900,from:true,isNew:true,
+   items:['تجهيز حساب لينكدإن للشركة','تجهيز حساب إنستقرام','6 بوستات بداية بتصاميمها ونصوصها','3 تعديلات مجانية'],
+   en:['Business Social Presence',['LinkedIn company page setup','Instagram account setup','6 launch posts with captions','3 free revisions']]},
+  {id:'pkg-biz-brand',page:'business-brand-package.html',name:'باقة الهوية والحضور للشركات',price:1800,from:true,isNew:true,
+   items:['دليل هوية مختصر مبني على شعارك','قوالب بوستات قابلة للتعديل','تجهيز لينكدإن وإنستقرام','9 بوستات بنصوصها','خطة أفكار لأول شهر'],
+   en:['Business Brand & Social',['Brand guide built on your logo','Editable post templates','LinkedIn and Instagram setup','9 posts with captions','First-month ideas plan']]},
+  {id:'pkg-biz-full',page:'business-full-package.html',name:'باقة الشركات الشاملة',price:3500,from:true,isNew:true,
+   items:['كل ما في باقة الهوية والحضور','بروفايل الشركة','12 بوست بنصوصها','قوالب عروض تقديمية','قوالب إيميلات تواصل مع الشركات'],
+   en:['Complete Business Package',['Everything in Brand & Social','Company profile','12 posts with captions','Presentation templates','Outreach email templates']]}
 ];
 
 SEEN.WORKS = [
