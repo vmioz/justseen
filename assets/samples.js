@@ -1,6 +1,22 @@
 /* مولّد تلقائيًا من _tools/render_samples.py — لا تعدله يدويًا */
 SEEN.SAMPLES = [
 {
+"img": "s-full-website",
+"ext": "jpg",
+"svc": "full-website",
+"title": "موقع متكامل لكوفي «مدار»",
+"desc": "موقع بعدة أقسام بمنيو تفاعلي وفروع بدوام حي وعروض وتقييمات على الجوال والكمبيوتر",
+"live": "works/interactive-demo.html"
+},
+{
+"img": "s-biz-brand-social",
+"ext": "jpg",
+"svc": "biz-brand-social",
+"title": "نموذج هوية رسمية للشركات",
+"desc": "ألوان وخطوط، قوالب بوستات رسمية، بطاقة عمل، خطاب رسمي، وتوقيع إيميل بهوية واحدة",
+"live": "works/seen-identity-sample.pdf"
+},
+{
 "img": "s-research",
 "ext": "jpg",
 "svc": "research",
@@ -346,7 +362,7 @@ SEEN.SAMPLES = [
 ];
 (function(){
   var real = (SEEN.WORKS||[]).filter(function(w){ return ['installments','converter','research-review','certificate','companies-50','presentation'].indexOf(w.img)>-1 && !w.demo; });
-  SEEN.WORKS = SEEN.SAMPLES.map(function(s){ return {img:s.img, ext:'jpg', title:s.title, desc:s.desc, svc:s.svc}; })
+  SEEN.WORKS = SEEN.SAMPLES.map(function(s){ var o = {img:s.img, ext:'jpg', title:s.title, desc:s.desc, svc:s.svc}; if (s.live) o.live = s.live; return o; })
     .concat(real.filter(function(w){ return w.img==='installments'||w.img==='converter'; }));
   SEEN.SERVICES.forEach(function(s){ if (SEEN.SAMPLES.some(function(x){ return x.svc===s.id; })) s.sample = 's-'+s.id; });
 })();

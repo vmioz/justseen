@@ -68,7 +68,7 @@ Object.assign(SEEN.ICONS, {
 });
 SEEN.svg = (n, cls) => `<svg class="${cls||'ico'}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${SEEN.ICONS[n]||''}</svg>`;
 
-/*DISCOUNT*/SEEN.DISCOUNT_END = '2026-12-03T23:59:59+03:00'; SEEN.DISCOUNT = Date.now() < Date.parse(SEEN.DISCOUNT_END) ? 20 : 0; /* عرض الافتتاح على الخدمات فقط، الباقات بدون خصم، وينتهي لحاله */
+/*DISCOUNT*/SEEN.DISCOUNT_END = '2026-12-03T23:59:59+03:00'; SEEN.DISCOUNT = Date.now() < Date.parse(SEEN.DISCOUNT_END) ? 0 : 0; /* عرض الافتتاح على الخدمات فقط، الباقات بدون خصم، وينتهي لحاله */
 SEEN.dp = p => Math.round(p * (100 - SEEN.DISCOUNT) / 100);/*/DISCOUNT*/
 
 SEEN.CATS = {
@@ -117,7 +117,8 @@ SEEN.SERVICES = [
   {id:'exams',name:'اختبارات',page:'exams.html',desc:'اختبارات ونماذج أسئلة مع نموذج الإجابة',price:60,cat:'teachers',icon:'exam',en:['Exams','Exams and question sets with an answer key']},
   {id:'teaching-aids',name:'وسائل تعليمية',page:'teaching-aids.html',desc:'وسائل وأنشطة تخلي الطلاب يتفاعلون في الحصة',price:70,cat:'teachers',icon:'bulb',en:['Teaching Aids','Aids and activities that get students involved']},
   {id:'lesson-plans',name:'تحضير الدروس',page:'lesson-plans.html',desc:'تحاضير جاهزة ومنظمة وفق استراتيجيات التدريس',price:60,cat:'teachers',icon:'notebook',en:['Lesson Plans','Ready and organized lesson plans based on teaching strategies']},
-  {id:'full-website',page:'full-website.html',name:'موقع متكامل لمشروعك',desc:'موقع بعدة أقسام بمنيو وفروع بدوام حي وعروض وتقييمات، ودومين باسمك والسنة الأولى مجانًا',price:999,cat:'business',icon:'globe',isNew:true,en:['Complete Website','A multi-section website with menu, branches with live hours, offers and reviews, plus a domain in your name with the first year free']},
+  {id:'full-website',page:'full-website.html',name:'موقع متكامل لمشروعك',desc:'موقع بعدة أقسام بمنيو وفروع بدوام حي وعروض وتقييمات، ودومين باسمك والسنة الأولى مجانًا',price:799,cat:'business',icon:'globe',isNew:true,en:['Complete Website','A multi-section website with menu, branches with live hours, offers and reviews, plus a domain in your name with the first year free']},
+  {id:'biz-brand-social',page:'business.html',name:'الهوية والحضور الرقمي للشركات',desc:'هوية واضحة وحسابات تواصل ومحتوى جاهز لشركتكم، بثلاث مستويات حسب احتياجكم',price:690,tiers:[['الحضور الرقمي','Social Presence',690],['الهوية والحضور','Brand & Social',1490],['الشاملة','Complete',2990]],cat:'business',icon:'building',isNew:true,nodisc:true,en:['Brand & Digital Presence for Companies','A clear brand, professional social accounts and ready content for your company, in three levels']},
   {id:'company-profile',page:'company-profile.html',name:'بروفايل الشركة',desc:'ملف تعريفي فخم لمشروعك: من نحن والخدمات والأعمال والعملاء',price:249,cat:'business',icon:'layers',isNew:true,en:['Company Profile','A premium profile for your business: about, services, work and clients']},
   {id:'pitch-deck',page:'pitch-deck.html',name:'عرض للمستثمرين',desc:'عرض مختصر يشرح المشكلة والحل والسوق والأرقام',price:349,cat:'business',icon:'rocket',isNew:true,en:['Investor Pitch Deck','A tight deck covering problem, solution, market and numbers']},
   {id:'feasibility',page:'feasibility.html',name:'دراسة جدوى مبسطة',desc:'تكاليف وإيرادات متوقعة ونقطة التعادل في ملف إكسل وتقرير',price:499,cat:'business',icon:'chart',isNew:true,en:['Lean Feasibility Study','Costs, projected revenue and break-even in an Excel model and report']},
@@ -135,27 +136,15 @@ SEEN.SERVICES = [
 ];
 
 SEEN.PACKAGES = [
-  {id:'pkg-job',name:'باقة الوظيفة',page:'job-package.html',price:129,was:171,hot:true,
+  {id:'pkg-job',name:'باقة الوظيفة',page:'job-package.html',price:129,was:214,hot:true,
    items:['سيرة ذاتية متوافقة مع أنظمة التوظيف','ملف 100 شركة حسب تخصصك ومدينتك','تحسين حساب لينكدإن','خطاب تعريفي احترافي','نصائح لتجهيز المقابلة'],
    en:['Job Package',['ATS-friendly CV','100 companies list for your major and city','LinkedIn makeover','Professional cover letter','Interview tips']]},
-  {id:'pkg-grad',page:'graduation-package.html',name:'باقة التخرج',price:129,was:171,isNew:true,
+  {id:'pkg-grad',page:'graduation-package.html',name:'باقة التخرج',price:129,was:214,isNew:true,
    items:['بوستر علمي لمشروع التخرج','عرض تقديمي للمناقشة','تدقيق لغوي وتنسيق التقرير','سيرة ذاتية لأول وظيفة'],
    en:['Graduation Package',['Graduation project poster','Defense presentation','Report proofreading & formatting','First-job CV']]},
-  {id:'pkg-teacher',name:'باقة المعلم',page:'teacher-package.html',price:95,was:127,
+  {id:'pkg-teacher',name:'باقة المعلم',page:'teacher-package.html',price:95,was:159,
    items:['ملف إنجاز المعلم حسب عناصر التقييم','سجل درجات ومتابعة تلقائي','تقرير نشاط مدرسي بهوية المدرسة','3 تعديلات مجانية'],
-   en:['Teacher Package',['Teacher portfolio by review criteria','Automatic gradebook','School activity report with your school branding','3 free revisions']]},
-  {id:'pkg-launch',page:'launch-package.html',name:'باقة انطلاقة مشروع',price:549,was:716,isNew:true,
-   items:['تصميم شعار بأكثر من فكرة','بروفايل الشركة','صفحة هبوط تستقبل الطلبات','خطة محتوى لأول شهر'],
-   en:['Business Launch Package',['Logo with several concepts','Company profile','Landing page that takes orders','First-month content plan']]},
-  {id:'pkg-biz-social',page:'business-social-package.html',name:'باقة الحضور الرقمي للشركات',price:900,from:true,isNew:true,
-   items:['تجهيز حساب لينكدإن للشركة','تجهيز حساب إنستقرام','6 بوستات بداية بتصاميمها ونصوصها','3 تعديلات مجانية'],
-   en:['Business Social Presence',['LinkedIn company page setup','Instagram account setup','6 launch posts with captions','3 free revisions']]},
-  {id:'pkg-biz-brand',page:'business-brand-package.html',name:'باقة الهوية والحضور للشركات',price:1800,from:true,isNew:true,
-   items:['دليل هوية مختصر مبني على شعارك','قوالب بوستات قابلة للتعديل','تجهيز لينكدإن وإنستقرام','9 بوستات بنصوصها','خطة أفكار لأول شهر'],
-   en:['Business Brand & Social',['Brand guide built on your logo','Editable post templates','LinkedIn and Instagram setup','9 posts with captions','First-month ideas plan']]},
-  {id:'pkg-biz-full',page:'business-full-package.html',name:'باقة الشركات الشاملة',price:3500,from:true,isNew:true,
-   items:['كل ما في باقة الهوية والحضور','بروفايل الشركة','12 بوست بنصوصها','قوالب عروض تقديمية','قوالب إيميلات تواصل مع الشركات'],
-   en:['Complete Business Package',['Everything in Brand & Social','Company profile','12 posts with captions','Presentation templates','Outreach email templates']]}
+   en:['Teacher Package',['Teacher portfolio by review criteria','Automatic gradebook','School activity report with your school branding','3 free revisions']]}
 ];
 
 SEEN.WORKS = [
