@@ -119,6 +119,12 @@ main,footer{position:relative;z-index:1}
 .mrows li{list-style:none;padding:10px 0;border-top:1px solid var(--line);font-size:14.5px}
 .mrows li:first-child{border:0}
 .mrows small{display:block;color:var(--mut);font-size:13.5px}
+.fixcta{text-align:center;background:#F4EAD2;border-color:#EAD9AE}
+.fixcta h3{font:700 22px Alexandria;color:#0E3B2C;margin:0 0 8px}
+.fixcta p{color:#33413A;margin:0 auto;max-width:520px;line-height:1.8}
+.fixcta .btn{max-width:360px;margin:16px auto 8px}
+.fixcta .fxf{font-size:13px;color:var(--mut)}
+@media (max-width:640px){.fixcta h3{font-size:19px}.fixcta .btn{max-width:none}}
 .sell{text-align:center;background:linear-gradient(160deg,rgba(231,210,154,.12),rgba(255,255,255,.03));border-color:rgba(231,210,154,.35)}
 .sell h2{font:700 24px Alexandria;color:var(--gold2)}
 .sell p{color:#33413A}
@@ -260,6 +266,13 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
  <button class="act" id="aPrint" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>احفظ التقرير</button>
 </div>
 <div id="gate"></div>
+</section>
+
+<section class="card fixcta" id="fixCta">
+<h3 id="fxT"></h3>
+<p id="fxP"></p>
+<a class="btn" id="fxWa" target="_blank" rel="noopener">خلنا نصلحها لك</a>
+<p class="fxf">تسليم خلال ساعات · 3 تعديلات مجانية · من 50 ريال</p>
 </section>
 
 <section class="card lead" id="leadBox">
@@ -612,6 +625,10 @@ function show(r,demo){ if(demo) r.__demo=true;
  $('#sumbar').innerHTML=`<span>✓ ${okRows} من ${r.rows.length} خانات مقروءة</span>`+(nR?`<span>🔴 ${nR} مهمة</span>`:'')+(nY?`<span>🟡 ${nY} تحسين</span>`:'')+(nT?`<span>💡 ${nT} نصيحة</span>`:'')+(r.kw?`<span>🎯 تطابق ${r.kw.pct}%</span>`:'');
  const top=nt.slice(0,5).map(o=>'• '+o.title).join('\n');
  $('#aWa').href='https://wa.me/966594827253?text='+encodeURIComponent('هلا سين، فحصت سيرتي في موقعكم وأبي تقرير مفصل وطريقة الإصلاح.\nنسبة القراءة: '+s+'%'+(r.kw?'\nالتطابق مع الوظيفة: '+r.kw.pct+'%':'')+(top?'\nأهم الملاحظات:\n'+top:''));
+ const fx=s<40?['سيرتك غالبًا تنرفض قبل ما يشوفها أحد','النظام ما قدر يقرا أغلب معلوماتك، وهذا يعني إن سيرتك ممكن تطيح من أول فرز. نعيد بناءها لك بشكل يقراه النظام صح.']:s<70?['سيرتك تحتاج تعديل قبل ما ترسلها','فيه معلومات مهمة النظام ما قدر يقراها. نصلحها لك ونرتبها عشان تعدّي الفرز وتلفت نظر المسؤول.']:s<90?['سيرتك قريبة، باقي لها لمسات','القراءة زينة، بس الملاحظات تحت ممكن تفرق معك في المقابلة. نضبطها لك ونخليها أقوى.']:['سيرتك مقروءة بشكل ممتاز','تبي نطابقها مع وظيفة معينة أو نسوي لك نسخة إنجليزية؟ نجهزها لك بسرعة.'];
+ $('#fxT').textContent=fx[0];$('#fxP').textContent=fx[1];
+ $('#fxWa').href='https://wa.me/966594827253?text='+encodeURIComponent('هلا سين، فحصت سيرتي وطلعت نسبة القراءة '+s+'%'+(r.kw?' والتطابق '+r.kw.pct+'%':'')+'، أبيكم تصلحونها لي'+(top?'\nأهم الملاحظات:\n'+top:''));
+ $('#fxWa').onclick=()=>{try{window.gtag&&gtag('event','ats_fix_click',{score:s})}catch(_){}};
  const shareTxt='فحصت سيرتي الذاتية مجانًا في سين وطلعت نسبة القراءة '+s+'% 📄 جرّب سيرتك:';
  $('#aShare').onclick=async()=>{const url='https://justseensa.com/ats.html';try{if(navigator.share){await navigator.share({text:shareTxt,url});}else{window.open('https://api.whatsapp.com/send?text='+encodeURIComponent(shareTxt+' '+url),'_blank');}}catch(_){} try{window.gtag&&gtag('event','ats_share',{score:s})}catch(_){}};
  $('#aPrint').onclick=()=>{try{window.gtag&&gtag('event','ats_save',{score:s})}catch(_){} window.print();};
