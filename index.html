@@ -684,6 +684,13 @@ function renderPromo(){ const el=$('#promo'); el.hidden=!S.DISCOUNT; if(!S.DISCO
 function renderAuto(){ const a=S.SERVICES.filter(s=>s.cat==='automation'); $('#autoGrid').innerHTML=a.map(s=>`<a class="auto-card" href="${s.page}"><i>${ICO(s.icon)}</i><b>${L==='en'?s.en[0]:s.name}</b><span>${L==='en'?s.en[1]:s.desc}</span></a>`).join(''); }
 function renderAll(){ renderPromo(); setWa(); renderMarquee(); renderAud(); renderServices(); renderAuto(); renderWorks(); renderPkgs(); renderReviews(); S.paintCart&&S.paintCart(); }
 applyLang(); observe(); loadReviews();
+/* رابط مباشر لقسم خدمات: ‎?cat=teachers (المفاتيح من SEEN.CATS) */
+(function(){ const c=new URLSearchParams(location.search).get('cat'); if(!c||!Object.hasOwn(S.CATS,c)) return;
+  cur=c; showAll=true; renderServices(); if('scrollRestoration' in history) history.scrollRestoration='manual';
+  let moved=false; ['wheel','touchstart','keydown'].forEach(e=>addEventListener(e,()=>moved=true,{once:true,passive:true}));
+  const go=()=>{ if(!moved) $('#services').scrollIntoView({behavior:'instant'}); };
+  go(); addEventListener('load',go); document.fonts&&document.fonts.ready.then(go);
+})();
 })();
 </script>
 <script src="assets/stats.js?v=202612051408" defer></script>
