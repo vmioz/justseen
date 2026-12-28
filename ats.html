@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/page.css?v=202612290026">
+<link rel="stylesheet" href="assets/page.css?v=202612290033">
 <style>
 :root{--deep:#0F1A15;--g:#0E3B2C;--g3:#18563F;--gold:#C29A45;--gold2:#8a6a22;--gold3:#8a6a22;--cream:#0F1A15;--mut:#6A746E;--line:#E3DACA;--ok:#15803d;--warn:#b7791f;--bad:#b42318;--tip:#1d4ed8}
 :where(main) :where(*){margin:0;padding:0}
@@ -211,7 +211,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <header class="top"><div class="in">
   <div class="top-start"><a class="back" id="backBtn" href="index.html#services" aria-label="رجوع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>رجوع</span></a>
   <a class="brand" href="index.html"><img src="logo.png" alt=""><span>سين</span></a></div>
-  <div class="top-act"><a class="cartbtn" href="track.html" aria-label="تتبّع طلبك" title="تتبّع طلبك"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></a><a class="cta" href="order.html?s=cv">اطلب الآن</a></div>
+  <div class="top-act"><a class="cta" href="order.html?s=cv">اطلب الآن</a></div>
 </div></header>
 <main class="ats">
 <nav class="crumbs"><a href="index.html">الرئيسية</a> ‹ <a href="cv.html">سيرة ذاتية احترافية</a> ‹ افحص سيرتك</nav>
@@ -307,7 +307,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <section class="card sell">
 <h2>نصلحها لك ونخليها تعدّي ✦</h2>
 <p>سيرة ذاتية احترافية متوافقة مع أنظمة الفرز، بالعربي أو الإنجليزي، تسليم خلال ساعات.</p>
-<a class="btn" id="wa" href="order.html?s=cv">اطلبها · من 40 ريال</a>
+<a class="btn" id="wa" href="order.html?s=cv">اطلبها · من 50 ريال</a>
 <p class="offer" id="offer"></p>
 <button class="btn ghost" id="again" style="max-width:360px;margin:10px auto 0">افحص سيرة ثانية</button>
 </section>
@@ -339,7 +339,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   <div style="margin-top:6px">© سين — جميع الحقوق محفوظة</div>
 </footer>
 
-<script src="assets/config.js?v=202612290026"></script>
+<script src="assets/config.js?v=202612290033"></script>
 <script>
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 (function(){var k=document.querySelector('.sky'),sm=innerWidth<640,n=sm?6:10,P=[[6,12],[90,9],[16,40],[82,34],[48,66],[93,72],[8,84],[62,20],[30,90],[72,52]];
@@ -633,8 +633,6 @@ function show(r,demo){ if(demo) r.__demo=true;
  $('#aShare').onclick=async()=>{const url='https://justseensa.com/ats.html';try{if(navigator.share){await navigator.share({text:shareTxt,url});}else{window.open('https://api.whatsapp.com/send?text='+encodeURIComponent(shareTxt+' '+url),'_blank');}}catch(_){} try{window.gtag&&gtag('event','ats_share',{score:s})}catch(_){}};
  $('#aPrint').onclick=()=>{try{window.gtag&&gtag('event','ats_save',{score:s})}catch(_){} window.print();};
  $('#aWa').onclick=()=>{try{window.gtag&&gtag('event','ats_report_whatsapp',{score:s})}catch(_){}};
- const END=Date.parse('2026-12-03T23:59:59+03:00'),on=Date.now()<END;
- $('#wa').textContent='اطلبها · من '+(on?40:50)+' ريال'; $('#offer').textContent=on?'عرض الافتتاح: خصم 20% لين الخميس 3 ديسمبر':''; $('#offer').hidden=!on;
  if(!r.__demo){ logAts({score:s,read_ok:okRows,read_total:r.rows.length,red:nR,yel:nY,tip:nT,with_job:!!r.kw,kw_pct:r.kw?r.kw.pct:'',top_notes:nt.slice(0,5).map(o=>o.title).join(' · ')}); }
  $('#leadBox').hidden=!!r.__demo; $('#leadMsg').hidden=true; $('#leadF').hidden=false;
  $('#wa2').href='https://wa.me/966594827253?text='+encodeURIComponent('هلا، فحصت سيرتي في موقع سين وطلعت نسبة القراءة '+s+'% وأبي أعدّلها');
@@ -693,6 +691,6 @@ $('#demo').onclick=()=>{
 };
 window.__ats={analyze,readPdf,readDocx,run};
 </script>
-<script src="assets/inner.js?v=202612290026"></script>
-<script src="assets/stats.js?v=202612290026" defer></script>
+<script src="assets/inner.js?v=202612290033"></script>
+<script src="assets/stats.js?v=202612290033" defer></script>
 </body></html>

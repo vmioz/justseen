@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="works/hero-1.webp" fetchpriority="high">
-<link rel="stylesheet" href="assets/site.css?v=202612290026">
+<link rel="stylesheet" href="assets/site.css?v=202612290033">
 <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('seen-lang')==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr'}}catch(e){}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JFNHEZNBXT"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-JFNHEZNBXT');
@@ -80,7 +80,7 @@ html[dir="ltr"] .marquee .track{animation-name:mq-l}@keyframes mq-l{to{transform
 /* لمن نخدم */
 .aud{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
 .nav a{white-space:nowrap}
-@media (min-width:981px) and (max-width:1400px){.nav{gap:2px}.nav a{padding:8px 10px;font-size:14px}.nav a[href="track.html"]{display:none}}
+@media (min-width:981px) and (max-width:1400px){.nav{gap:2px}.nav a{padding:8px 10px;font-size:14px}}
 .aud button{all:unset;cursor:pointer;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px 18px;display:flex;flex-direction:column;gap:12px;transition:transform .25s var(--ease),border-color .25s,box-shadow .25s}
 .aud button:hover{transform:translateY(-4px);border-color:var(--line2);box-shadow:var(--shadow)}
 .aud i{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--bg2);color:var(--brand)}
@@ -316,11 +316,10 @@ html[dir="ltr"] .marquee .track{animation-name:mq-l}@keyframes mq-l{to{transform
       <a href="business.html" data-en="For companies">للشركات</a>
       <a href="#creds" data-en="About">من نحن</a>
       <a href="#faq" data-en="FAQ">الأسئلة</a>
-      <a href="track.html" data-en="Track order">تتبّع طلبك</a>
     </nav>
     <div class="hdr-act">
       <button class="lang-btn" id="langBtn" aria-label="English / العربية">EN</button>
-      <a class="cartbtn" href="track.html" aria-label="تتبّع طلبك" title="تتبّع طلبك"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></a>
+      
       <a class="cartbtn" href="order.html" aria-label="السلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h15l-1.5 9h-12z M6 6 5 3H2"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><em data-cart-count hidden>0</em></a>
       <a class="btn btn-primary btn-sm waStart" href="#" data-wa="general" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 21 1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></svg><span data-en="Order">اطلب</span></a>
       <button class="burger" id="burger" aria-label="القائمة" aria-expanded="false" aria-controls="nav"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -411,7 +410,7 @@ html[dir="ltr"] .marquee .track{animation-name:mq-l}@keyframes mq-l{to{transform
     <div class="sec-head rv">
       <span class="eyebrow" data-en="Our work">من أعمالنا</span>
       <h2 data-en="See the quality before you order">شوف الجودة قبل ما تطلب</h2>
-      <p data-en="A real sample for every service, designed by Seen. Names and data are fictional to protect our clients’ privacy.">نموذج حقيقي لكل خدمة من تصميم سين، والأسماء والبيانات فيها افتراضية حفاظًا على خصوصية عملائنا</p>
+      <p data-en="A sample for every service, designed by Seen. Names and data are fictional.">نموذج لكل خدمة من تصميم سين، والأسماء والبيانات فيها افتراضية</p>
     </div>
     <div class="chips" id="wf" style="justify-content:center;margin:0 0 22px"></div>
     <div hidden>
@@ -432,7 +431,7 @@ html[dir="ltr"] .marquee .track{animation-name:mq-l}@keyframes mq-l{to{transform
       <div class="step"><i><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/></svg></i><b data-en="Tell us what you need">اكتب طلبك</b><p data-en="Pick the service, tap order, and send your details and files on WhatsApp.">اختر الخدمة واضغط «اطلب»، وأرسل تفاصيلك وملفاتك على واتساب</p></div>
       <div class="step"><i><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><path d="M7 7h.01"/></svg></i><b data-en="Get a clear quote">يوصلك السعر</b><p data-en="We confirm the price and delivery date on WhatsApp. No hidden extras.">نأكد لك السعر وموعد التسليم على واتساب بدون أي مبالغ مخفية</p></div>
       <div class="step"><i><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></i><b data-en="Pay simply">ادفع بسهولة</b><p data-en="Under 100 SAR pay upfront. From 100 SAR pay half, the rest after you preview.">أقل من 100 ر.س كامل، ومن 100 وفوق نص عربون والباقي بعد المعاينة</p></div>
-      <div class="step"><i><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i><b data-en="Track and receive">تابع واستلم</b><p data-en="Follow your order status live, receive your files, and get 3 free revisions.">تتابع حالة طلبك أول بأول، تستلم ملفاتك، ولك 3 تعديلات مجانية</p></div>
+      <div class="step"><i><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i><b data-en="Track and receive">تابع واستلم</b><p data-en="We keep you posted on WhatsApp until you receive your files, with 3 free revisions.">نعطيك خبر على واتساب لين تستلم ملفاتك، ولك 3 تعديلات مجانية</p></div>
     </div>
   </div>
 </section>
@@ -464,7 +463,7 @@ html[dir="ltr"] .marquee .track{animation-name:mq-l}@keyframes mq-l{to{transform
     <div class="trust-grid rv">
       <button class="tcard doc" id="credDoc">
         <img src="works/freelance-doc-thumb.webp" alt="وثيقة العمل الحر (الاسم ورقم الهوية مخفيان)" width="640" height="400" loading="lazy">
-        <div><b data-en="Officially licensed">معتمدون رسميًا</b><p data-en="The founder holds a Freelance Certificate in Graphic Design from the Ministry of Human Resources. Tap to view and verify.">مؤسس سين حاصل على وثيقة العمل الحر في تصميم الجرافيك من وزارة الموارد البشرية. اضغط لعرضها والتحقق منها.</p><code dir="ltr">FL-807258574</code></div>
+        <div><b data-en="Licensed freelancer">وثيقة عمل حر رسمية</b><p data-en="The founder holds a Freelance Certificate in Graphic Design from the Ministry of Human Resources. Tap to view and verify.">مؤسس سين حاصل على وثيقة العمل الحر في تصميم الجرافيك من وزارة الموارد البشرية. اضغط لعرضها والتحقق منها.</p><code dir="ltr">FL-807258574</code></div>
       </button>
       <div class="tcard"><i><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></i><b data-en="Complete privacy">خصوصية تامة</b><p data-en="Your files and details stay confidential. We never share them with anyone.">ملفاتك وتفاصيل طلبك سرّية، ولا نشاركها مع أي طرف</p></div>
       <div class="tcard"><i><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></i><b data-en="Satisfaction first">رضاك أولًا</b><p data-en="3 free revisions on every order, and for larger orders you pay the rest only after previewing.">3 تعديلات مجانية لكل طلب، وفي الطلبات الكبيرة تدفع الباقي بعد ما تعاين شغلك</p></div>
@@ -484,7 +483,7 @@ html[dir="ltr"] .marquee .track{animation-name:mq-l}@keyframes mq-l{to{transform
       <details><summary data-en="How long does delivery take?">كم مدة التسليم؟</summary><p data-en="CVs, designs and summaries within hours. For research and big projects we agree on the date before starting.">السير والتصاميم والملخصات خلال ساعات، والبحوث والمشاريع الكبيرة نتفق معك على موعدها قبل البدء.</p></details>
       <details><summary data-en="When do I pay?">متى أدفع؟</summary><p data-en="Orders under 100 SAR are paid in full before starting. From 100 SAR you pay half as a deposit and the rest after previewing.">الطلب أقل من 100 ر.س تدفعه كامل قبل البدء، ومن 100 ر.س وفوق تدفع النص عربون والباقي بعد ما تشوف معاينة شغلك.</p></details>
       <details><summary data-en="How do I know the final price?">كيف أعرف السعر النهائي؟</summary><p data-en="Prices shown are the minimum. We confirm the final price with you before starting, with no extra charges afterwards.">الأسعار المعروضة هي الحد الأدنى، ونحدد معك السعر النهائي قبل البدء بدون أي مبالغ إضافية بعدها.</p></details>
-      <details><summary data-en="Can I follow my order?">أقدر أتابع طلبي؟</summary><p data-en="Yes. Open “Track order” and enter your order number and the last 4 digits of your phone.">أكيد. افتح «تتبّع طلبك» واكتب رقم الطلب وآخر 4 أرقام من جوالك وتشوف وين وصل.</p></details>
+      <details><summary data-en="Can I follow my order?">أقدر أتابع طلبي؟</summary><p data-en="Yes. Message us on WhatsApp anytime. If you have an order number, open “Track order” at the bottom of the page.">أكيد. راسلنا على واتساب في أي وقت ونقول لك وين وصل. وإذا عندك رقم طلب، افتح «تتبّع طلبك» آخر الصفحة واكتبه مع آخر 4 أرقام من جوالك.</p></details>
       <details><summary data-en="Can I request revisions?">أقدر أطلب تعديلات؟</summary><p data-en="Yes, 3 free revisions within the order scope. Anything extra we agree on with you.">نعم، لك 3 تعديلات مجانية ضمن نطاق الطلب، وأي تعديل إضافي نتفق عليه معك.</p></details>
       <details><summary data-en="Is my information private?">هل معلوماتي سرّية؟</summary><p data-en="Yes. Your details and files are confidential and never shared.">نعم، بياناتك وملفاتك سرّية تمامًا ولا نشاركها مع أي طرف.</p></details>
     </div>
@@ -535,10 +534,10 @@ html[dir="ltr"] .marquee .track{animation-name:mq-l}@keyframes mq-l{to{transform
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="assets/config.js?v=202612290026"></script>
-<script src="assets/catalog.js?v=202612290026"></script>
-<script src="assets/cart.js?v=202612290026"></script>
-<script src="assets/samples.js?v=202612290026"></script>
+<script src="assets/config.js?v=202612290033"></script>
+<script src="assets/catalog.js?v=202612290033"></script>
+<script src="assets/cart.js?v=202612290033"></script>
+<script src="assets/samples.js?v=202612290033"></script>
 <script>
 (()=>{
 const $=s=>document.querySelector(s), S=window.SEEN;
@@ -717,6 +716,6 @@ applyLang(); observe(); loadReviews();
 })();
 })();
 </script>
-<script src="assets/stats.js?v=202612290026" defer></script>
+<script src="assets/stats.js?v=202612290033" defer></script>
 </body>
 </html>
