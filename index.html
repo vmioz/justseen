@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="works/hero-1.webp" fetchpriority="high">
-<link rel="stylesheet" href="assets/site.css?v=202612290009">
+<link rel="stylesheet" href="assets/site.css?v=202612290019">
 <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('seen-lang')==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr'}}catch(e){}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JFNHEZNBXT"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-JFNHEZNBXT');
@@ -200,7 +200,8 @@ html[dir="ltr"] .marquee .track{animation-name:mq-l}@keyframes mq-l{to{transform
 .rev.short p{font:700 22px/1.45 Alexandria,sans-serif}
 .rev mark{background:linear-gradient(transparent 56%,#F3DDA4 56% 94%,transparent 94%);color:inherit;font-weight:700}.rev.g mark{background:linear-gradient(transparent 58%,rgba(227,190,106,.42) 58% 94%,transparent 94%)}.rev.s mark{background:linear-gradient(transparent 58%,rgba(255,255,255,.75) 58% 94%,transparent 94%)}
 .rev .more{all:unset;cursor:pointer;font-weight:700;font-size:14px;color:#0E3B2C;text-decoration:underline;text-underline-offset:4px;align-self:flex-start}.rev .more:focus-visible{outline:2px solid #C9A24D;outline-offset:3px}.rev.g .more{color:#E7D29A}
-.revcta{text-align:center;margin:22px 0 0}
+.revs:not(.all) .rev:nth-child(n+7){display:none}.rev:focus{outline:none}
+.revcta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:22px 0 0}.revcta [hidden]{display:none}@media (min-width:901px){.revcta .monly{display:none}}@media (max-width:900px){.revs:not(.all) .rev:nth-child(n+4){display:none}}
 .herorev{display:inline-flex;align-items:center;gap:8px;margin:16px 0 0;font-size:14.5px;font-weight:600;color:var(--ink2);text-decoration:none}.herorev[hidden]{display:none}.herorev i{font-style:normal;color:#C9A24D;letter-spacing:1px}
 @media (max-width:900px){.revs{grid-template-columns:repeat(10,1fr);gap:12px}.rev{grid-column:1/-1;padding:20px 18px}.rev.w{grid-column:span 6}.rev.n{grid-column:span 4}.rev.e{grid-column:span 5;padding:18px 16px}.rev.w,.rev.n,.rev.e{gap:12px}.rev.e p{font-size:15px;line-height:1.85}.rev.w .stars,.rev.n .stars,.rev.e .stars{font-size:14px;letter-spacing:0}.rev.short.n p{font-size:19px}}
 
@@ -400,7 +401,7 @@ html[dir="ltr"] .marquee .track{animation-name:mq-l}@keyframes mq-l{to{transform
       <p id="revAvg"></p>
     </div>
     <div class="revs" id="revs"></div>
-    <p class="revcta"><a class="btn btn-primary" id="revOrder" href="#" data-wa="reviews" target="_blank" rel="noopener"></a></p>
+    <p class="revcta"><button class="btn btn-ghost" id="revAll" type="button" aria-controls="revs" hidden></button><a class="btn btn-primary" id="revOrder" href="#" data-wa="reviews" target="_blank" rel="noopener"></a></p>
   </div>
 </section>
 
@@ -534,10 +535,10 @@ html[dir="ltr"] .marquee .track{animation-name:mq-l}@keyframes mq-l{to{transform
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="assets/config.js?v=202612290009"></script>
-<script src="assets/catalog.js?v=202612290009"></script>
-<script src="assets/cart.js?v=202612290009"></script>
-<script src="assets/samples.js?v=202612290009"></script>
+<script src="assets/config.js?v=202612290019"></script>
+<script src="assets/catalog.js?v=202612290019"></script>
+<script src="assets/cart.js?v=202612290019"></script>
+<script src="assets/samples.js?v=202612290019"></script>
 <script>
 (()=>{
 const $=s=>document.querySelector(s), S=window.SEEN;
@@ -659,7 +660,7 @@ function renderPkgs(){
 let REV=[];
 async function loadReviews(){
   if(!S.dbReady()) return;
-  try{const c=window.SEEN_CONFIG; const r=await fetch(`${c.SUPABASE_URL}/rest/v1/reviews?select=name,service_name,rating,body,created_at&order=created_at.desc&limit=9`,{headers:{apikey:c.SUPABASE_ANON_KEY,Authorization:`Bearer ${c.SUPABASE_ANON_KEY}`}}); if(r.ok){REV=await r.json(); renderReviews();}}catch(e){}
+  try{const c=window.SEEN_CONFIG; const r=await fetch(`${c.SUPABASE_URL}/rest/v1/reviews?select=name,service_name,rating,body,created_at&order=created_at.desc&limit=100`,{headers:{apikey:c.SUPABASE_ANON_KEY,Authorization:`Bearer ${c.SUPABASE_ANON_KEY}`}}); if(r.ok){REV=await r.json(); renderReviews();}}catch(e){}
 }
 document.addEventListener('click',e=>{const m=e.target.closest('.rev .more'); if(!m) return; const p=m.previousElementSibling, h=(S.REV_HL||[]).find(x=>m.dataset.full.includes(x)), x=esc(m.dataset.full); p.innerHTML=h?x.replace(esc(h),`<mark>${esc(h)}</mark>`):x; m.remove();});
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -672,11 +673,16 @@ function renderReviews(){
   const cut=x=>{if(x.length<=190) return null; const h=hit(x); let i=h?x.lastIndexOf('. ',x.indexOf(h))+2:0; if(h&&i<2) i=0; let c=x.slice(i); if(c.length>200) c=c.slice(0,c.lastIndexOf(' ',185))+'…'; return (i?'…':'')+c;};
   const card=(r,k)=>{const b=String(r.body||''), c=cut(b), st=`<span class="stars" role="img" aria-label="${r.rating}/5">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</span>`, who=`<div class="who"><b>${esc(r.name)}</b><span>${esc(r.service_name||'')}</span></div>`, tx=`<p dir="auto">${mk(c||b)}</p>${c?`<button class="more" type="button" data-full="${esc(b)}">${t('اقرأ الرأي كامل','Read the full review')}</button>`:''}`;
     return /\b[wne]\b/.test(k)?`<figure class="rev ${k}${b.length<=26?' short':''}">${st}${tx}${who}</figure>`:`<figure class="rev ${k}"><div class="top"><span class="av" aria-hidden="true">${esc(String(r.name||'').trim()[0]||'')}</span>${who}${st}</div>${tx}</figure>`;};
-  const q=[...REV].sort((a,b)=>b.body.length-a.body.length), big=q.filter(r=>r.body.length>120), sm=q.filter(r=>r.body.length<=120); if(!big.length) big.push(sm.shift());
-  const out=big.slice(0,1).map(r=>card(r,'')); let f=0;
-  while(sm.length>1){const w=sm.shift(), n=sm.pop(), z=n.body.length>40, A=card(w,(z?'e ':'w ')+(f%2?'s':'g')), B=card(n,(z?'e ':'n ')+(f%2?'g':'s')); out.push(...(f%2?[B,A]:[A,B])); f++;}
-  big.slice(1).concat(sm).forEach(r=>out.push(card(r,'')));
+  /* الترتيب: اللي فيه جملة مظللة أول (حسب ترتيب REV_HL)، وبعده الأحدث. كل صف: بطاقة كبيرة وزوج صغير */
+  const pr=r=>{const i=HL.findIndex(h=>r.body.includes(h)); return i<0?99:i;}, q=REV.map(r=>({...r,body:String(r.body||'')})).sort((a,b)=>pr(a)-pr(b));
+  const full=q.filter(r=>r.body.length>120), lo=q.filter(r=>r.body.length>40&&r.body.length<=120), sh=q.filter(r=>r.body.length<=40), pairs=[];
+  while(lo.length-sh.length>1) pairs.push([lo.shift(),lo.shift(),'e ','e ']);
+  while(lo.length&&sh.length) pairs.push([lo.pop(),sh.shift(),'w ','n ']);
+  while(sh.length>1) pairs.push([sh.shift(),sh.shift(),'e ','e ']);
+  full.push(...lo,...sh);
+  const out=[]; for(let i=0;full.length||pairs.length;i++){const f=full.shift(), z=pairs.shift(), F=f?[card(f,'')]:[], Z=z?[card(z[0],z[2]+'g'),card(z[1],z[3]+'s')]:[]; out.push(...F,...Z);}
   $('#revs').innerHTML=out.join('');
+  {const n=REV.length, m=$('#revAll'), box=$('#revs'); if(!box.classList.contains('all')){m.hidden=n<4; m.className='btn btn-ghost'+(n<7?' monly':'');} m.textContent=t(`شوف كل الآراء (${n})`,`See all reviews (${n})`); m.onclick=()=>{box.classList.add('all'); m.hidden=true; const x=box.children[innerWidth>900?6:3]; if(x){x.tabIndex=-1; x.focus({preventScroll:true});}};}
   $('#revOrder').innerHTML=ICO('whatsapp')+`<span>${t('أبغى شغل مثلهم','I want work like this')}</span>`; $('#revOrder').href=S.wa(t('مرحبًا سين، شفت آراء عملائكم وأبغى أطلب: ','Hi Seen, I saw your reviews and want to order: '));
   if(REV.length>2){const h=$('#heroRev'); h.hidden=false; h.innerHTML=`<i aria-hidden="true">★★★★★</i>${t(`${avg} من 5 حسب تقييمات عملائنا`,`${avg} / 5 from our clients`)}`;}
   observe();
@@ -707,6 +713,6 @@ applyLang(); observe(); loadReviews();
 })();
 })();
 </script>
-<script src="assets/stats.js?v=202612290009" defer></script>
+<script src="assets/stats.js?v=202612290019" defer></script>
 </body>
 </html>
