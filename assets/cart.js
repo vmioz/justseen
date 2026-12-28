@@ -20,6 +20,7 @@
       if (b.dataset.label === undefined) b.dataset.label = b.textContent;
       var inCart = cart.has(b.dataset.add);
       b.classList.toggle('in-cart', inCart);
+      if (b.dataset.icon !== undefined) { b.setAttribute('aria-label', inCart ? 'في السلة' : 'أضف للسلة'); return; }
       b.textContent = inCart ? '✓ في السلة' : b.dataset.label;
     });
   }
@@ -35,6 +36,11 @@
     cart.add(id);
     toast('أُضيفت للسلة · <a href="order.html">أكمل الطلب ←</a>');
     if (window.gtag) gtag('event', 'add_to_cart', { item_id: id });
+  });
+  /* الطلب المباشر على واتساب: نحسب أي خدمة انطلبت */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-wa]'); if (!a) return;
+    if (window.gtag) gtag('event', 'wa_order', { item_id: a.dataset.wa });
   });
   addEventListener('storage', function (e) { if (e.key === KEY) paint(); });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', paint); else paint();

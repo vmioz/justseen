@@ -82,15 +82,15 @@ SEEN.CATS = {
 
 /* id = معرّف ثابت يُحفظ في قاعدة البيانات، لا تغيّره بعد ما تبدأ الطلبات */
 SEEN.SERVICES = [
-  {id:'research',name:'بحوث جامعية',page:'research.html',desc:'بحث كامل بمراجع حقيقية وتنسيق حسب جامعتك',price:80,cat:'students',icon:'book',sample:'research-review',hot:true,en:['University Research','A complete paper with real references formatted to your university']},
-  {id:'cv',name:'سيرة ذاتية احترافية',page:'cv.html',desc:'سيرة تعدّي فرز الشركات وتوصل لمسؤول التوظيف',price:50,tiers:[['لغة واحدة','One language',50],['عربي وإنجليزي','Arabic + English',79]],cat:'careers',icon:'resume',sample:'cv-ats-ar,cv-ats',hot:true,en:['Professional CV','A CV that passes company screening and reaches the recruiter']},
-  {id:'linkedin',name:'تحسين حساب لينكدإن',page:'linkedin.html',desc:'حساب يلفت مسؤولي التوظيف بالعربي أو الإنجليزي',price:79,cat:'careers',icon:'profile',hot:true,sample:'linkedin-demo',tiers:[['أساسي','Basic',79],['شامل','Full',100]],en:['LinkedIn Profile Makeover','A profile that catches recruiters in Arabic or English']},
-  {id:'companies',name:'ملف 100 شركة',page:'companies-list.html',desc:'100 شركة حسب تخصصك ومدينتك في جدول جاهز',price:50,cat:'careers',icon:'building',hot:true,sample:'companies-50',en:['100 Companies List','100 companies matched to your major and city in a ready sheet']},
+  {id:'research',name:'بحوث جامعية',page:'research.html',desc:'بحث كامل بمراجع حقيقية وتنسيق حسب جامعتك',price:80,cat:'students',icon:'book',sample:'research-review',en:['University Research','A complete paper with real references formatted to your university']},
+  {id:'cv',name:'سيرة ذاتية احترافية',page:'cv.html',desc:'سيرة تعدّي فرز الشركات وتوصل لمسؤول التوظيف',price:50,tiers:[['لغة واحدة','One language',50],['عربي وإنجليزي','Arabic + English',79]],cat:'careers',icon:'resume',sample:'cv-ats-ar,cv-ats',en:['Professional CV','A CV that passes company screening and reaches the recruiter']},
+  {id:'linkedin',name:'تحسين حساب لينكدإن',page:'linkedin.html',desc:'حساب يلفت مسؤولي التوظيف بالعربي أو الإنجليزي',price:79,cat:'careers',icon:'profile',sample:'linkedin-demo',tiers:[['أساسي','Basic',79],['شامل','Full',100]],en:['LinkedIn Profile Makeover','A profile that catches recruiters in Arabic or English']},
+  {id:'companies',name:'ملف 100 شركة',page:'companies-list.html',desc:'100 شركة حسب تخصصك ومدينتك في جدول جاهز',price:50,cat:'careers',icon:'building',sample:'companies-50',en:['100 Companies List','100 companies matched to your major and city in a ready sheet']},
   {id:'cover-letter',page:'cover-letter.html',name:'خطاب تعريفي',desc:'خطاب مخصص لكل وظيفة يربط خبرتك بمتطلباتها',price:35,cat:'careers',icon:'mail',isNew:true,en:['Cover Letter','A tailored letter that links your experience to the job']},
   {id:'interview',page:'interview.html',name:'تجهيز المقابلة الشخصية',desc:'أسئلة متوقعة لوظيفتك مع إجابات مبنية على خبرتك وطريقة «الموقف والمهمة والتصرف والنتيجة»',price:79,cat:'careers',icon:'mic',isNew:true,en:['Interview Prep','Likely questions for your role with STAR answers built on your experience']},
-  {id:'course-projects',name:'مشاريع مقررات',page:'course-projects.html',desc:'مشروع متكامل حسب متطلبات الدكتور من الفكرة حتى التقرير',price:80,cat:'students',icon:'project',en:['Course Projects','A full project to your instructor\'s requirements from idea to report']},
+  {id:'course-projects',name:'مشاريع مقررات',page:'course-projects.html',desc:'مشروع متكامل حسب متطلبات الدكتور من الفكرة حتى التقرير',price:80,cat:'students',icon:'project',hot:true,en:['Course Projects','A full project to your instructor\'s requirements from idea to report']},
   {id:'summaries',name:'تلخيص مناهج',page:'summaries.html',desc:'ملخصات مرتبة ومختصرة تسهّل عليك المذاكرة',price:30,cat:'students',icon:'notebook',en:['Course Summaries','Clear and concise summaries that make studying easier']},
-  {id:'homework',name:'حل واجبات',page:'homework.html',desc:'حل واجبات جميع المواد بخطوات واضحة ومراجعة دقيقة قبل التسليم',price:30,cat:'students',icon:'checks',en:['Homework Help','Homework for all subjects solved with clear steps and checked before delivery']},
+  {id:'homework',name:'حل واجبات',page:'homework.html',desc:'حل واجبات جميع المواد بخطوات واضحة ومراجعة دقيقة قبل التسليم',price:30,cat:'students',icon:'checks',hot:true,en:['Homework Help','Homework for all subjects solved with clear steps and checked before delivery']},
   {id:'translation',name:'ترجمة ملفات',page:'translation.html',desc:'ترجمة دقيقة بين العربي والإنجليزي بنفس تنسيق ملفك',price:30,cat:'students',icon:'translate',sample:'translation-demo',en:['File Translation','Accurate Arabic and English translation that keeps your file layout']},
   {id:'proofreading',page:'proofreading.html',name:'تدقيق لغوي وتنسيق',desc:'تصحيح الأخطاء وتنسيق الملف والمراجع حسب نظام التوثيق الأمريكي أو دليل جامعتك',price:35,cat:'students',icon:'spell',isNew:true,en:['Proofreading & Formatting','Language fixes plus layout and references in APA or your university style']},
   {id:'sop',page:'sop.html',name:'خطاب نوايا للابتعاث والقبول',desc:'خطاب نوايا أو خطاب تحفيزي يقنع لجنة القبول',price:149,cat:'students',icon:'plane',isNew:true,en:['Statement of Purpose','A statement of purpose or motivation letter that convinces the admissions panel']},
@@ -139,13 +139,19 @@ SEEN.PACKAGES = [
   {id:'pkg-job',name:'باقة الوظيفة',page:'job-package.html',price:129,was:214,hot:true,
    items:['سيرة ذاتية متوافقة مع أنظمة التوظيف','ملف 100 شركة حسب تخصصك ومدينتك','تحسين حساب لينكدإن','خطاب تعريفي احترافي','نصائح لتجهيز المقابلة'],
    en:['Job Package',['ATS-friendly CV','100 companies list for your major and city','LinkedIn makeover','Professional cover letter','Interview tips']]},
-  {id:'pkg-grad',page:'graduation-package.html',name:'باقة التخرج',price:129,was:214,isNew:true,
+  {id:'pkg-grad',page:'graduation-package.html',name:'باقة التخرج',price:129,was:214,
    items:['بوستر علمي لمشروع التخرج','عرض تقديمي للمناقشة','تدقيق لغوي وتنسيق التقرير','سيرة ذاتية لأول وظيفة'],
    en:['Graduation Package',['Graduation project poster','Defense presentation','Report proofreading & formatting','First-job CV']]},
   {id:'pkg-teacher',name:'باقة المعلم',page:'teacher-package.html',price:95,was:159,
    items:['ملف إنجاز المعلم حسب عناصر التقييم','سجل درجات ومتابعة تلقائي','تقرير نشاط مدرسي بهوية المدرسة','3 تعديلات مجانية'],
    en:['Teacher Package',['Teacher portfolio by review criteria','Automatic gradebook','School activity report with your school branding','3 free revisions']]}
 ];
+
+/* ترتيب العرض: اللي ينطلب فعلًا أول (من لوحة الطلبات، ديسمبر 2026)، والباقي على ترتيبه */
+SEEN.TOP = ['homework','course-projects','presentations','research','summaries','tech-projects','cv','linkedin','teacher-portfolio','lesson-presentation','full-website'];
+
+/* أعمال حقيقية لعملاء وافقوا على عرضها (بدون أسماء وشعارات): {img,svc,title,desc,en}. الصور في works/ */
+SEEN.REAL = [].map(w=>Object.assign(w,{ext:'jpg',real:true}));
 
 SEEN.WORKS = [
   {img:'cv-ats-ar',title:'سيرة ذاتية بالعربي',desc:'سيرة مرتبة متوافقة مع أنظمة التوظيف وإنجازات بالأرقام',demo:1,en:['Arabic CV','A clean CV built for hiring systems with measurable achievements']},
@@ -183,6 +189,13 @@ SEEN.STATUS_FLOW = ['new','quoted','paid','in_progress','review','delivered'];
 
 SEEN.findItem = id => SEEN.SERVICES.find(s=>s.id===id) || SEEN.PACKAGES.find(p=>p.id===id);
 SEEN.wa = text => `https://wa.me/${(window.SEEN_CONFIG||{}).WHATSAPP||'966594827253'}?text=${encodeURIComponent(text)}`;
+/* رسالة الطلب المباشر: اسم الخدمة وسعرها، والعميل يكمّل التفاصيل */
+SEEN.waOrder = (s, en) => {
+  const pr = s.quote ? (en ? 'Scoped quote' : 'حسب نطاق العمل') : (s.items ? s.price : s.nodisc ? s.price : SEEN.dp(s.price)) + (en ? ' SAR' : ' ر.س');
+  const from = !s.quote && (!s.items || s.from);
+  return SEEN.wa(en ? `Hi Seen, I want to order: ${s.en[0]}\nPrice on site: ${from ? 'from ' : ''}${pr}\n\nMy details: `
+                    : `مرحبًا سين، أبغى أطلب: ${s.name}\nالسعر في الموقع: ${from ? 'يبدأ من ' : ''}${pr}\n\nتفاصيل طلبي: `);
+};
 SEEN.dbReady = () => { const c = window.SEEN_CONFIG||{}; return !!(c.SUPABASE_URL && c.SUPABASE_ANON_KEY); };
 /* استدعاء دالة في قاعدة البيانات بدون مكتبات */
 SEEN.rpc = async (fn, args) => {

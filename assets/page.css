@@ -58,7 +58,7 @@ ol.steps{counter-reset:s;list-style:none;padding:0;margin:8px 0}
 ol.steps li{counter-increment:s;position:relative;padding-block:8px;padding-inline-start:48px;min-height:36px}
 ol.steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:6px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--brand);color:var(--gold2);font-weight:700;font-size:14px}
 figure{margin:18px 0}
-figure img{width:100%;border-radius:16px;border:1px solid var(--line);display:block;background:#fff}
+figure img{width:100%;height:auto;border-radius:16px;border:1px solid var(--line);display:block;background:#fff}
 figcaption{font-size:13px;color:var(--muted);margin-top:6px;text-align:center}
 details{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:8px 0}
 details summary{cursor:pointer;font-weight:600;color:var(--ink)}
@@ -118,6 +118,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .pbox{display:inline-flex;align-items:baseline;gap:8px;flex-wrap:wrap;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:10px 18px;margin:0 0 16px}
 .pbox .pfrom,.pbox .cur{color:var(--muted);font-size:14px}
 .pbox b{font-family:var(--f-head);font-size:34px;color:var(--ink);line-height:1.1}
+.pbox .alone{flex-basis:100%;color:var(--muted);font-size:14px}
 .pbox s{color:var(--muted);font-size:16px}
 .pbox .tag{font-style:normal;font-size:12.5px;font-weight:700;color:var(--ok);background:#E3F1EA;border-radius:999px;padding:3px 10px}
 .pbox.quote{display:flex;flex-direction:column;gap:2px;background:var(--gold-soft);border-color:#EAD9AE}
@@ -174,3 +175,13 @@ button.cta{font-family:inherit}
 .pl li{padding:2px 0}
 .pl .cta{justify-self:start}
 @media (min-width:720px){.plans{grid-template-columns:minmax(0,420px)}}
+
+/* الطلب المباشر على واتساب */
+.btns.order .wa-main{font-size:17px;padding:16px 30px;box-shadow:0 14px 28px -14px rgba(14,59,44,.6)}
+.wa-hint{margin:2px 0 0;font-size:13.5px;color:var(--muted)}
+.endcta .cta.ghost.in-cart{color:var(--ok);border-color:#B7DCC7}
+@media (max-width:640px){
+  .btns.order .cta{flex:1 1 100%}
+  .btns.order .wa-main{padding:16px 14px;font-size:17px}
+  .wa-hint{text-align:center}
+}

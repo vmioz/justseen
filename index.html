@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="works/cv-ats-ar-thumb.webp" fetchpriority="high">
-<link rel="stylesheet" href="assets/site.css?v=202612051408">
+<link rel="stylesheet" href="assets/site.css?v=202612282303">
 <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('seen-lang')==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr'}}catch(e){}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JFNHEZNBXT"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-JFNHEZNBXT');
@@ -104,25 +104,24 @@ html[dir="ltr"] .marquee .track{animation-name:mq-l}@keyframes mq-l{to{transform
 .svc p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.65;flex:1}
 .svc .foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px;padding-top:14px;border-top:1px dashed var(--line)}
 .svc .price{font-size:13px;color:var(--muted)}
-.auto-wrap{background:var(--ink);color:#E9EDEA;border-radius:32px;padding:clamp(26px,4vw,44px);display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;align-items:center;position:relative;overflow:hidden}
-.auto-wrap::before{content:"";position:absolute;inset:-30% auto auto -10%;width:420px;height:420px;background:radial-gradient(closest-side,rgba(226,194,126,.22),transparent)}
-.auto-head{position:relative}
-.auto-head h2{font-size:clamp(28px,4vw,40px);font-weight:800;color:#fff;margin:14px 0 10px}
-.auto-head p{opacity:.85;margin:0 0 10px}
-.auto-head small{opacity:.6;font-size:13px}
-.auto-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;position:relative}
-.auto-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:18px;text-decoration:none;color:#fff;display:flex;flex-direction:column;gap:6px;transition:background .2s,transform .2s}
-.auto-card:hover{background:rgba(255,255,255,.1);transform:translateY(-3px)}
-.auto-card i{width:40px;height:40px;border-radius:12px;background:var(--gold2);color:var(--ink);display:grid;place-items:center}
-.auto-card b{font-family:var(--f-head);font-size:16.5px}
-.auto-card span{font-size:13.5px;opacity:.75;line-height:1.7}
-@media (max-width:900px){.auto-wrap{grid-template-columns:1fr}}
-@media (max-width:520px){.auto-grid{grid-template-columns:1fr}.auto-wrap{border-radius:24px}}
 .svc .price s{color:var(--muted);font-size:13px;margin-inline-start:2px}
 .promo{background:var(--ink);color:#fff;text-align:center;font-size:14px;font-weight:600;padding:9px 16px}
 .promo b{color:var(--gold2)}
 .svc .price b{font-family:var(--f-head);font-size:22px;color:var(--ink);margin-inline:3px}
-.svc .acts{display:flex;gap:6px}
+.svc .acts{display:flex;gap:6px;align-items:center}
+.svc .addic{all:unset;box-sizing:border-box;cursor:pointer;width:40px;height:40px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;color:var(--ink2);flex:none;transition:.2s}
+.svc .addic .ico{width:19px;height:19px}
+.svc .addic:hover{border-color:var(--brand2);color:var(--brand2)}
+.svc .addic:focus-visible{outline:2px solid var(--brand2);outline-offset:2px}
+.svc .addic.in-cart{background:#E3F1EA;border-color:#B7DCC7;color:var(--ok)}
+.svc .acts .btn .ico{width:17px;height:17px}
+#services .sec-head{scroll-margin-top:96px}
+#services.direct .eyebrow{display:none}#services.direct .sec-head{margin-bottom:20px}#services.direct .sec-head h2{margin-top:0}
+#works .sec-head{margin-bottom:24px}
+.work .im{position:relative}
+.work .realtag{position:absolute;top:10px;inset-inline-start:10px;background:var(--brand);color:#F7F3EC;font-size:12px;font-weight:600;padding:4px 11px;border-radius:999px}
+.fab{transition:transform .2s var(--ease),opacity .25s,visibility .25s}
+@media (max-width:900px){.fab.off{opacity:0;visibility:hidden;transform:scale(.8)}}
 .svc .more{font-size:13.5px;font-weight:600;color:var(--brand2);text-decoration:none;padding:9px 6px}
 .svc .more:hover{text-decoration:underline}
 .svc .sample{all:unset;cursor:pointer;font-size:12.5px;color:#8a6a22;font-weight:600;display:inline-flex;gap:5px;align-items:center}
@@ -172,6 +171,7 @@ html[dir="ltr"] .marquee .track{animation-name:mq-l}@keyframes mq-l{to{transform
 .pkg .pr{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .pkg .pr b{font-family:var(--f-head);font-size:40px;font-weight:800}
 .pkg .pr s{color:var(--muted)}
+.pkg .alone{color:var(--muted);font-size:14px;margin-top:-6px}.pkg.feat .alone{color:#CFDCD5}
 .pkg .save{font-size:12.5px;font-weight:700;color:var(--ok);background:#E3F1EA;border-radius:999px;padding:3px 10px;width:max-content}
 .pkg ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;flex:1}
 .pkg li{display:flex;gap:9px;font-size:14.5px;color:var(--ink2);line-height:1.55}
@@ -188,11 +188,11 @@ html[dir="ltr"] .marquee .track{animation-name:mq-l}@keyframes mq-l{to{transform
 
 /* التقييمات */
 .revs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.rev{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:12px}
+.rev{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:12px}
 .rev .stars{color:var(--gold);letter-spacing:2px}
 .rev p{margin:0;font-size:15.5px;flex:1}
 .rev small{color:var(--muted)}
-@media (max-width:900px){.revs{grid-template-columns:1fr}}
+@media (max-width:900px){.revs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;align-items:stretch;padding:4px var(--pad) 16px;margin:0 calc(var(--pad) * -1);scrollbar-width:none}.revs::-webkit-scrollbar{display:none}.rev{flex:0 0 84%;scroll-snap-align:center}}
 
 /* الثقة */
 .trust-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:16px}
@@ -234,6 +234,7 @@ html[dir="ltr"] .marquee .track{animation-name:mq-l}@keyframes mq-l{to{transform
 .lb figcaption span{opacity:.8;font-size:14.5px}
 .lb .x{position:absolute;top:16px;inset-inline-end:16px;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:26px;cursor:pointer}
 .lb .nv{display:flex;gap:10px;justify-content:center;align-items:center;margin-top:8px}
+.lb #lbNav:not([hidden]){display:inline-flex;align-items:center;gap:10px}
 .lb .nv button{border-color:rgba(255,255,255,.3);color:#fff}
 .trackln{margin:14px 0 0;font-size:14.5px}.trackln a{color:var(--brand2,#0E3B2C);font-weight:700;text-decoration:underline;text-underline-offset:4px}
 /* الجوال (لازم يكون آخر شي عشان يغلب) */
@@ -274,11 +275,10 @@ html[dir="ltr"] .marquee .track{animation-name:mq-l}@keyframes mq-l{to{transform
   .hero h1 em::after{height:.22em}
   .trackln{margin-top:12px;font-size:14px}
   /* تقصير الصفحة: الباقات والأتمتة بالسحب الجانبي، والخطوات شبكة صغيرة */
-  .pkgs,.auto-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:0 calc(var(--pad) * -1);padding:4px var(--pad) 12px;scrollbar-width:none}
-  .pkgs::-webkit-scrollbar,.auto-grid::-webkit-scrollbar{display:none}
+  .pkgs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:0 calc(var(--pad) * -1);padding:4px var(--pad) 12px;scrollbar-width:none}
+  .pkgs{padding-top:18px}
+  .pkgs::-webkit-scrollbar{display:none}
   .pkg{flex:0 0 80%;scroll-snap-align:center}
-  .auto-card{flex:0 0 72%;scroll-snap-align:center;padding:14px}
-  .auto-wrap{padding:22px 18px;gap:16px}
   .steps{grid-template-columns:1fr 1fr;gap:8px}
   .step{padding:14px 12px}.step::before{font-size:28px}.step p{font-size:13px;margin:0}
   .trust-grid{grid-template-columns:1fr;gap:10px}
@@ -287,9 +287,10 @@ html[dir="ltr"] .marquee .track{animation-name:mq-l}@keyframes mq-l{to{transform
   .swipe-hint{display:block}
 }
 .swipe-hint{display:none;text-align:center;color:var(--muted);font-size:12.5px;margin-top:4px}
-.about{max-width:680px;margin:0 auto 26px;text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px}
-.about p{margin:0 0 8px;font-size:16.5px;line-height:1.95;color:var(--ink2)}.about p:last-child{margin:0}
-@media (max-width:620px){.about{padding:16px;margin-bottom:16px}.about p{font-size:15px}}
+.ftr .about .logo{display:inline-flex;align-items:center;gap:10px;margin-bottom:12px}
+#creds .about{max-width:680px;margin:0 auto 26px;text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px}
+#creds .about p{margin:0 0 8px;font-size:16.5px;line-height:1.95;color:var(--ink2)}#creds .about p:last-child{margin:0}
+@media (max-width:620px){#creds .about{padding:16px;margin-bottom:16px}#creds .about p{font-size:15px}}
 </style>
 </head>
 <body>
@@ -301,7 +302,7 @@ html[dir="ltr"] .marquee .track{animation-name:mq-l}@keyframes mq-l{to{transform
       <a href="#services" data-en="Services">الخدمات</a>
       <a href="#works" data-en="Our work">أعمالنا</a>
       <a href="#how" data-en="How it works">كيف نعمل</a>
-      <a href="#automation" data-en="Automation">الأتمتة</a>
+      <a href="business.html#automation" data-en="Automation">الأتمتة</a>
       <a href="#packages" data-en="Packages">الباقات</a>
       <a href="business.html" data-en="For companies">للشركات</a>
       <a href="#creds" data-en="About">من نحن</a>
@@ -312,7 +313,7 @@ html[dir="ltr"] .marquee .track{animation-name:mq-l}@keyframes mq-l{to{transform
       <button class="lang-btn" id="langBtn" aria-label="English / العربية">EN</button>
       <a class="cartbtn" href="track.html" aria-label="تتبّع طلبك" title="تتبّع طلبك"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></a>
       <a class="cartbtn" href="order.html" aria-label="السلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h15l-1.5 9h-12z M6 6 5 3H2"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><em data-cart-count hidden>0</em></a>
-      <a class="btn btn-primary btn-sm" href="order.html" data-en="Start an order">ابدأ طلبك</a>
+      <a class="btn btn-primary btn-sm waStart" href="#" data-wa="general" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 21 1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></svg><span data-en="Order">اطلب</span></a>
       <button class="burger" id="burger" aria-label="القائمة" aria-expanded="false" aria-controls="nav"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </div>
@@ -324,13 +325,12 @@ html[dir="ltr"] .marquee .track{animation-name:mq-l}@keyframes mq-l{to{transform
   <div class="wrap">
     <div>
       <h1 data-en="We do the work, <em>you</em> get the credit">شغلك علينا،<br>والتميّز <em>عليك</em></h1>
-      <p class="sub" data-en="CVs that pass screening, research with real references, teacher portfolios and business profiles. Tailored to you, delivered fast, with 3 free revisions.">سيرة تعدّي الفرز، بحث بمراجع حقيقية، ملف إنجاز، وبروفايل لمشروعك. كل شي مفصّل لك أنت، بتسليم سريع و3 تعديلات مجانية.</p>
+      <p class="sub" data-en="Assignments, projects, research and presentations. Tailored to you, delivered fast, with 3 free revisions.">واجباتك ومشاريعك وبحوثك وعروضك، نجهزها لك مرتبة ومفصّلة على طلبك، بتسليم سريع و3 تعديلات مجانية.</p>
       <div class="ctas">
-        <a class="btn btn-primary" href="order.html"><span data-en="Start your order">ابدأ طلبك الآن</span> <svg class="ico flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></a>
+        <a class="btn btn-primary waStart" href="#" data-wa="general" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 21 1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></svg><span data-en="Order on WhatsApp">اطلب على واتساب</span></a>
         <a class="btn btn-ghost" href="#services" data-en="Browse services">تصفّح الخدمات</a>
       </div>
-      <a class="btn btn-gold" href="ats.html" style="width:100%;margin-top:12px" data-en="Free CV check">افحص سيرتك مجانًا ←</a>
-      <p class="trackln"><a href="track.html" data-en="Ordered before? Track your order ←">طلبت من قبل؟ تابع طلبك ←</a></p>
+      <p class="trackln"><a href="ats.html" data-en="Free CV check">افحص سيرتك مجانًا</a><span aria-hidden="true"> · </span><a href="track.html" data-en="Track your order">تابع طلبك</a></p>
       <div class="trust">
         <span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span data-en="Licensed freelancer">وثيقة عمل حر رسمية</span></span>
         <span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 0 1 15.7-6L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.7 6L3 16m5 0H3v5"/></svg><span data-en="3 free revisions">3 تعديلات مجانية</span></span>
@@ -338,10 +338,10 @@ html[dir="ltr"] .marquee .track{animation-name:mq-l}@keyframes mq-l{to{transform
       </div>
     </div>
     <div class="collage" aria-hidden="true">
-      <figure class="c1"><img src="works/cv-ats-ar-thumb.webp" alt="" width="640" height="800" fetchpriority="high"></figure>
-      <figure class="c2"><img src="works/poster-demo-thumb.webp" alt="" width="640" height="800"></figure>
-      <figure class="c3"><img src="works/dashboard-demo-thumb.webp" alt="" width="640" height="480"></figure>
-      <div class="float-card fc1"><i>✦</i><div><span data-en="ATS-ready CV">سيرة تعدّي الفرز الآلي</span><small data-en="Delivered within hours">تسليم خلال ساعات</small></div></div>
+      <figure class="c1"><img src="works/s-course-projects.jpg" alt="" width="640" height="800" fetchpriority="high"></figure>
+      <figure class="c2"><img src="works/s-research.jpg" alt="" width="640" height="800"></figure>
+      <figure class="c3"><img src="works/s-presentations-thumb.jpg" alt="" width="640" height="480"></figure>
+      <div class="float-card fc1"><i>✦</i><div><span data-en="Real references">بحث بمراجع حقيقية</span><small data-en="Formatted to your university">بتنسيق جامعتك</small></div></div>
       <div class="float-card fc2"><i>✓</i><div><span data-en="Pay after preview">ادفع الباقي بعد المعاينة</span><small data-en="Orders from 100 SAR">للطلبات من 100 ر.س</small></div></div>
     </div>
   </div>
@@ -365,7 +365,7 @@ html[dir="ltr"] .marquee .track{animation-name:mq-l}@keyframes mq-l{to{transform
   <div class="wrap">
     <div class="sec-head rv">
       <span class="eyebrow" data-en="Services">الخدمات</span>
-      <h2 data-en="Everything you need in one place">كل اللي تحتاجه في مكان واحد</h2>
+      <h2 id="svcH" data-en="Everything you need in one place">كل اللي تحتاجه في مكان واحد</h2>
       <p data-en="Prices start from the amount shown. We confirm the final price before we start.">الأسعار تبدأ من المبلغ الموضّح، ونأكد لك السعر النهائي قبل ما نبدأ</p>
     </div>
     <div class="svc-tools">
@@ -382,30 +382,27 @@ html[dir="ltr"] .marquee .track{animation-name:mq-l}@keyframes mq-l{to{transform
   </div>
 </section>
 
-<!-- ===== أتمتة الأعمال ===== -->
-<section class="sec" id="automation">
+<!-- ===== التقييمات (تظهر تلقائيًا لما توافق على تقييمات العملاء) ===== -->
+<section class="sec" id="reviews" hidden>
   <div class="wrap">
-    <div class="auto-wrap rv">
-      <div class="auto-head">
-        <span class="eyebrow" data-en="New · For businesses">جديد · لأصحاب المشاريع</span>
-        <h2 data-en="Business Automation">أتمتة الأعمال</h2>
-        <p data-en="Let the repetitive work run itself: orders, bookings, customer follow-up and reports. We study your workflow first, then quote based on scope.">خل الشغل المتكرر يمشي لحاله: الطلبات والمواعيد ومتابعة العملاء والتقارير. ندرس طريقة شغلك أول، وبعدها نعطيك عرض سعر حسب نطاق العمل.</p>
-        <small data-en="Tool subscriptions and messaging fees, if any, are billed separately.">اشتراكات الأدوات ورسوم الرسائل إن وجدت تُحسب بشكل منفصل.</small>
-      </div>
-      <div class="auto-grid" id="autoGrid"></div>
+    <div class="sec-head rv">
+      <span class="eyebrow" data-en="Reviews">آراء العملاء</span>
+      <h2 data-en="From people we worked with">من ناس اشتغلنا معهم</h2>
+      <p id="revAvg"></p>
     </div>
+    <div class="revs" id="revs"></div>
   </div>
 </section>
 
 <!-- ===== الأعمال ===== -->
-<section class="sec" id="works">
+<section class="sec tint" id="works">
   <div class="wrap">
     <div class="sec-head rv">
       <span class="eyebrow" data-en="Our work">من أعمالنا</span>
       <h2 data-en="See the quality before you order">شوف الجودة قبل ما تطلب</h2>
       <p data-en="A real sample for every service, designed by Seen. Names and data are fictional to protect our clients’ privacy.">نموذج حقيقي لكل خدمة من تصميم سين، والأسماء والبيانات فيها افتراضية حفاظًا على خصوصية عملائنا</p>
     </div>
-    <div class="chips" id="wf" style="justify-content:center;margin:-18px 0 22px"></div>
+    <div class="chips" id="wf" style="justify-content:center;margin:0 0 22px"></div>
     <div hidden>
     </div>
     <div class="works" id="works-list"></div>
@@ -414,14 +411,14 @@ html[dir="ltr"] .marquee .track{animation-name:mq-l}@keyframes mq-l{to{transform
 </section>
 
 <!-- ===== كيف نعمل ===== -->
-<section class="sec tint" id="how">
+<section class="sec" id="how">
   <div class="wrap">
     <div class="sec-head rv">
       <span class="eyebrow" data-en="How it works">كيف نعمل</span>
       <h2 data-en="Four steps, zero hassle">أربع خطوات وبس</h2>
     </div>
     <div class="steps rv">
-      <div class="step"><i><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/></svg></i><b data-en="Tell us what you need">اكتب طلبك</b><p data-en="Fill a short form, attach your files and get an order number instantly.">نموذج قصير ترفق فيه ملفاتك، وتاخذ رقم طلب فورًا</p></div>
+      <div class="step"><i><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/></svg></i><b data-en="Tell us what you need">اكتب طلبك</b><p data-en="Pick the service, tap order, and send your details and files on WhatsApp.">اختر الخدمة واضغط «اطلب»، وأرسل تفاصيلك وملفاتك على واتساب</p></div>
       <div class="step"><i><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><path d="M7 7h.01"/></svg></i><b data-en="Get a clear quote">يوصلك السعر</b><p data-en="We confirm the price and delivery date on WhatsApp. No hidden extras.">نأكد لك السعر وموعد التسليم على واتساب بدون أي مبالغ مخفية</p></div>
       <div class="step"><i><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></i><b data-en="Pay simply">ادفع بسهولة</b><p data-en="Under 100 SAR pay upfront. From 100 SAR pay half, the rest after you preview.">أقل من 100 ر.س كامل، ومن 100 وفوق نص عربون والباقي بعد المعاينة</p></div>
       <div class="step"><i><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></i><b data-en="Track and receive">تابع واستلم</b><p data-en="Follow your order status live, receive your files, and get 3 free revisions.">تتابع حالة طلبك أول بأول، تستلم ملفاتك، ولك 3 تعديلات مجانية</p></div>
@@ -430,7 +427,7 @@ html[dir="ltr"] .marquee .track{animation-name:mq-l}@keyframes mq-l{to{transform
 </section>
 
 <!-- ===== الباقات ===== -->
-<section class="sec" id="packages">
+<section class="sec tint" id="packages">
   <div class="wrap">
     <div class="sec-head rv">
       <span class="eyebrow" data-en="Packages">الباقات</span>
@@ -439,18 +436,6 @@ html[dir="ltr"] .marquee .track{animation-name:mq-l}@keyframes mq-l{to{transform
     </div>
     <div class="pkgs rv" id="pkgs"></div>
     <p class="swipe-hint">اسحب يمين ويسار لباقي الباقات ←</p>
-  </div>
-</section>
-
-<!-- ===== التقييمات (تظهر تلقائيًا لما توافق على تقييمات العملاء) ===== -->
-<section class="sec tint" id="reviews" hidden>
-  <div class="wrap">
-    <div class="sec-head rv">
-      <span class="eyebrow" data-en="Reviews">آراء العملاء</span>
-      <h2 data-en="From people we worked with">من ناس اشتغلنا معهم</h2>
-      <p id="revAvg"></p>
-    </div>
-    <div class="revs" id="revs"></div>
   </div>
 </section>
 
@@ -484,7 +469,7 @@ html[dir="ltr"] .marquee .track{animation-name:mq-l}@keyframes mq-l{to{transform
       <h2 data-en="Got a question?">عندك سؤال؟</h2>
     </div>
     <div class="faq rv">
-      <details><summary data-en="How do I place an order?">كيف أطلب؟</summary><p data-en="Tap “Start your order”, pick the service, write the details and attach files. You get an order number right away and we contact you on WhatsApp.">اضغط «ابدأ طلبك»، اختر الخدمة واكتب التفاصيل وارفق ملفاتك. يوصلك رقم طلب فورًا ونتواصل معك على واتساب. وإذا تفضّل تقدر تكلمنا على واتساب مباشرة.</p></details>
+      <details><summary data-en="How do I place an order?">كيف أطلب؟</summary><p data-en="Pick the service and tap “Order”. WhatsApp opens with a ready message; add your details and files and send. For several services, add them to the cart and send them together.">اختر الخدمة واضغط «اطلب»، ينفتح لك واتساب برسالة جاهزة تكتب فيها تفاصيلك وترفق ملفاتك وترسلها. وإذا تبي أكثر من خدمة أضفها للسلة وأرسلها مرة وحدة.</p></details>
       <details><summary data-en="How long does delivery take?">كم مدة التسليم؟</summary><p data-en="CVs, designs and summaries within hours. For research and big projects we agree on the date before starting.">السير والتصاميم والملخصات خلال ساعات، والبحوث والمشاريع الكبيرة نتفق معك على موعدها قبل البدء.</p></details>
       <details><summary data-en="When do I pay?">متى أدفع؟</summary><p data-en="Orders under 100 SAR are paid in full before starting. From 100 SAR you pay half as a deposit and the rest after previewing.">الطلب أقل من 100 ر.س تدفعه كامل قبل البدء، ومن 100 ر.س وفوق تدفع النص عربون والباقي بعد ما تشوف معاينة شغلك.</p></details>
       <details><summary data-en="How do I know the final price?">كيف أعرف السعر النهائي؟</summary><p data-en="Prices shown are the minimum. We confirm the final price with you before starting, with no extra charges afterwards.">الأسعار المعروضة هي الحد الأدنى، ونحدد معك السعر النهائي قبل البدء بدون أي مبالغ إضافية بعدها.</p></details>
@@ -501,8 +486,8 @@ html[dir="ltr"] .marquee .track{animation-name:mq-l}@keyframes mq-l{to{transform
       <h2 data-en="Your next step starts today">خطوتك الجاية تبدأ اليوم</h2>
       <p data-en="Tell us what you need in two minutes, and we’ll take it from there.">قل لنا وش تحتاج في دقيقتين، والباقي علينا</p>
       <div class="ctas">
-        <a class="btn btn-gold" href="order.html" data-en="Start your order">ابدأ طلبك الآن</a>
-        <a class="btn btn-ghost" id="finalWa" href="#" target="_blank" rel="noopener" data-en="Chat on WhatsApp">كلّمنا واتساب</a>
+        <a class="btn btn-gold waStart" id="finalWa" href="#" data-wa="general" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 21 1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></svg><span data-en="Order on WhatsApp">اطلب على واتساب</span></a>
+        <a class="btn btn-ghost" href="#services" data-en="Browse services">تصفّح الخدمات</a>
       </div>
     </div>
   </div>
@@ -522,7 +507,7 @@ html[dir="ltr"] .marquee .track{animation-name:mq-l}@keyframes mq-l{to{transform
         </div>
       </div>
       <div><h4 data-en="Services">الخدمات</h4><a href="cv.html" data-en="Professional CV">سيرة ذاتية</a><a href="research.html" data-en="Research">بحوث جامعية</a><a href="linkedin.html" data-en="LinkedIn">لينكدإن</a><a href="teacher-portfolio.html" data-en="Teacher portfolio">ملف إنجاز المعلم</a></div>
-      <div><h4 data-en="Seen">سين</h4><a href="order.html" data-en="Start an order">ابدأ طلبك</a><a href="ats.html" data-en="Free CV check">افحص سيرتك مجانًا</a><a href="track.html" data-en="Track order">تتبّع طلبك</a><a href="blog.html" data-en="Blog">المدونة</a></div>
+      <div><h4 data-en="Seen">سين</h4><a href="order.html" data-en="Your cart">سلتك</a><a href="ats.html" data-en="Free CV check">افحص سيرتك مجانًا</a><a href="track.html" data-en="Track order">تتبّع طلبك</a><a href="blog.html" data-en="Blog">المدونة</a></div>
       <div><h4 data-en="Contact">تواصل</h4><a class="waLink" href="#" target="_blank" rel="noopener" dir="ltr" style="text-align:start">+966 59 482 7253</a><a href="https://x.com/justseensa" target="_blank" rel="noopener" dir="ltr" style="text-align:start">@justseensa</a></div>
     </div>
     <div class="base"><span data-en="© Seen. All rights reserved.">© سين، جميع الحقوق محفوظة</span><span data-en="Licensed freelancer · FL-807258574">وثيقة عمل حر · FL-807258574</span></div>
@@ -534,15 +519,15 @@ html[dir="ltr"] .marquee .track{animation-name:mq-l}@keyframes mq-l{to{transform
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="عرض العمل">
   <button class="x" id="lbX" aria-label="إغلاق">×</button>
   <figure><img id="lbImg" alt=""><figcaption><b id="lbT"></b><span id="lbD"></span>
-    <div class="nv"><a class="btn btn-gold btn-sm" id="lbLive" target="_blank" rel="noopener" hidden data-en="Try it live">جرّبه مباشرة</a><a class="btn btn-gold btn-sm" id="lbOrder" href="order.html" data-en="Order something like this">اطلب مثله</a><span id="lbNav" hidden><button class="btn btn-ghost btn-sm" id="lbP">‹</button> <b id="lbC"></b> <button class="btn btn-ghost btn-sm" id="lbN">›</button></span></div>
+    <div class="nv"><a class="btn btn-gold btn-sm" id="lbLive" target="_blank" rel="noopener" hidden data-en="Try it live">جرّبه مباشرة</a><a class="btn btn-gold btn-sm" id="lbOrder" href="#" data-wa="sample" target="_blank" rel="noopener" data-en="Order something like this">اطلب مثله</a><span id="lbNav" hidden><button class="btn btn-ghost btn-sm" id="lbP">‹</button> <b id="lbC"></b> <button class="btn btn-ghost btn-sm" id="lbN">›</button></span></div>
   </figcaption></figure>
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="assets/config.js?v=202612051408"></script>
-<script src="assets/catalog.js?v=202612051408"></script>
-<script src="assets/cart.js?v=202612051408"></script>
-<script src="assets/samples.js?v=202612051408"></script>
+<script src="assets/config.js?v=202612282303"></script>
+<script src="assets/catalog.js?v=202612282303"></script>
+<script src="assets/cart.js?v=202612282303"></script>
+<script src="assets/samples.js?v=202612282303"></script>
 <script>
 (()=>{
 const $=s=>document.querySelector(s), S=window.SEEN;
@@ -562,7 +547,9 @@ function applyLang(){
 $('#langBtn').addEventListener('click',()=>{L=L==='en'?'ar':'en';try{localStorage.setItem('seen-lang',L)}catch(e){}applyLang();});
 
 /* ===== واتساب ===== */
-function setWa(){ const u=S.wa(t('مرحبًا سين، عندي استفسار','Hi Seen, I have a question')); document.querySelectorAll('.waLink,#finalWa').forEach(a=>a.href=u); }
+function setWa(){ const u=S.wa(t('مرحبًا سين، عندي استفسار','Hi Seen, I have a question')); document.querySelectorAll('.waLink').forEach(a=>a.href=u);
+  const o=S.wa(t('مرحبًا سين، أبغى أطلب: ','Hi Seen, I want to order: ')); document.querySelectorAll('.waStart').forEach(a=>a.href=o); }
+const waA=(s,cls,label)=>`<a class="${cls}" href="${S.waOrder(s,L==='en')}" data-wa="${s.id}" target="_blank" rel="noopener">${ICO('whatsapp')}${label}</a>`;
 
 /* ===== الشريط ===== */
 function renderMarquee(){ const names=S.SERVICES.map(s=>L==='en'?s.en[0]:s.name); const html=names.map(n=>`<span>${n}</span>`).join(''); $('#mq').innerHTML=html+html; }
@@ -576,6 +563,7 @@ $('#aud').addEventListener('click',e=>{const b=e.target.closest('[data-cat]'); i
 
 /* ===== الخدمات ===== */
 let cur='all', showAll=false, query='';
+const CARTI='<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12z M6 6 5 3H2"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>';
 const FIRST=matchMedia('(max-width:620px)').matches?4:9;
 function renderFilters(){
   const list=[['all',t('الكل','All'),S.SERVICES.length],...Object.entries(S.CATS).map(([k,c])=>[k,L==='en'?c[1]:c[0],S.SERVICES.filter(s=>s.cat===k).length])];
@@ -585,20 +573,21 @@ $('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');
 $('#q').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase(); renderServices();});
 function renderServices(){
   renderFilters();
+  $('#svcH').textContent=cur==='all'||query?t('كل اللي تحتاجه في مكان واحد','Everything you need in one place'):L==='en'?S.CATS[cur][1]+' services':'خدمات '+S.CATS[cur][0];
   let list=S.SERVICES.filter(s=>cur==='all'||s.cat===cur);
   if(query) list=S.SERVICES.filter(s=>(s.name+' '+s.desc+' '+s.en.join(' ')).toLowerCase().includes(query));
-  list=[...list].sort((a,b)=>(b.hot?2:b.isNew?1:0)-(a.hot?2:a.isNew?1:0));
+  const rk=x=>{const i=S.TOP.indexOf(x.id); return i<0?99:i;}; list=[...list].sort((a,b)=>rk(a)-rk(b));
   const lim=!showAll&&!query&&list.length>FIRST;
   const shown=lim?list.slice(0,FIRST):list;
   $('#grid').innerHTML=shown.length?shown.map(s=>{
     const nm=L==='en'?s.en[0]:s.name, ds=L==='en'?s.en[1]:s.desc;
-    const tag=s.hot?`<span class="tag">${t('الأكثر طلبًا','Best seller')}</span>`:s.isNew?`<span class="tag new">${t('جديد','New')}</span>`:'';
+    const tag=s.hot?`<span class="tag">${t('الأكثر طلبًا','Best seller')}</span>`:'';
     return `<article class="svc"><div class="top"><span class="ic">${ICO(s.icon)}</span>${tag}</div>
       <h3>${nm}</h3><p>${ds}</p>
       ${s.sample?`<button class="sample" data-sample="${s.sample}">${ICO('eye')} ${t('شوف نموذج','See a sample')}</button>`:''}
       <div class="foot">${s.quote?`<span class="price"><b style="font-size:15px">${t('حسب نطاق العمل','Scoped quote')}</b></span>`:`<span class="price">${t('يبدأ من','From')}<b>${s.nodisc?s.price:S.dp(s.price)}</b>${t('ر.س','SAR')}${S.DISCOUNT&&!s.nodisc?` <s>${s.price}</s>`:''}</span>`}
-      <span class="acts">${s.page?`<a class="more" href="${s.page}">${t('التفاصيل','Details')}</a>`:''}<button class="btn btn-primary btn-sm" data-add="${s.id}">${s.quote?t('اطلب','Request'):t('أضف للسلة','Add to cart')}</button></span></div></article>`;
-  }).join('')+`<article class="svc custom"><div class="top"><span class="ic">${ICO('sparkle')}</span><span class="tag new">${t('حسب طلبك','Custom')}</span></div><h3>${t('طلب خاص','Custom request')}</h3><p>${t('تحتاج خدمة مو موجودة هنا؟ اكتب لنا وش تبي، ونرسل لك السعر قبل أي التزام.','Need something not listed? Tell us what you need and we will send you a price before you commit.')}</p><div class="foot"><span class="price"><b style="font-size:15px">${t('نسعّره لك','We quote it')}</b></span><span class="acts"><a class="btn btn-primary btn-sm" href="order.html?s=custom">${t('اطلبها','Request it')}</a></span></div></article>`:`<p class="empty">${t('ما لقينا خدمة بهالاسم، اكتب لنا طلبك ونشوفه','No match. Tell us what you need and we will check')} <a href="order.html">${t('من هنا','here')}</a></p>`;
+      <span class="acts">${s.page?`<a class="more" href="${s.page}">${t('التفاصيل','Details')}</a>`:''}<button class="addic" type="button" data-icon data-add="${s.id}" aria-label="${t('أضف للسلة','Add to cart')}" title="${t('أضف للسلة','Add to cart')}">${CARTI}</button>${waA(s,'btn btn-primary btn-sm',t('اطلب','Order'))}</span></div></article>`;
+  }).join('')+`<article class="svc custom"><div class="top"><span class="ic">${ICO('sparkle')}</span><span class="tag new">${t('حسب طلبك','Custom')}</span></div><h3>${t('طلب خاص','Custom request')}</h3><p>${t('تحتاج خدمة مو موجودة هنا؟ اكتب لنا وش تبي، ونرسل لك السعر قبل أي التزام.','Need something not listed? Tell us what you need and we will send you a price before you commit.')}</p><div class="foot"><span class="price"><b style="font-size:15px">${t('نسعّره لك','We quote it')}</b></span><span class="acts">${waA({id:'custom',name:'طلب خاص',en:['Custom request'],quote:true},'btn btn-primary btn-sm',t('اطلبها','Request it'))}</span></div></article>`:`<p class="empty">${t('ما لقينا خدمة بهالاسم، اكتب لنا طلبك ونشوفه','No match. Tell us what you need and we will check')} <a href="order.html">${t('من هنا','here')}</a></p>`;
   const mb=$('#moreBtn'); mb.hidden=!(lim||(showAll&&cur==='all'&&!query&&list.length>FIRST));
   mb.textContent=lim?t(`عرض كل الخدمات (${list.length})`,`Show all services (${list.length})`):t('عرض أقل','Show less');
 }
@@ -606,13 +595,15 @@ $('#moreBtn').addEventListener('click',()=>{const was=showAll; showAll=!showAll;
 
 /* ===== الأعمال ===== */
 let wCat='all';
+S.WORKS=S.REAL.concat(S.WORKS); /* الشغل الحقيقي أول */
+S.SERVICES.forEach(s=>{const r=S.REAL.filter(w=>w.svc===s.id).map(w=>w.img); if(r.length) s.sample=r.concat(s.sample||[]).join(',');});
 const svcOf=w=>S.SERVICES.find(s=>s.id===w.svc);
 function workList(){return S.WORKS.map((w,i)=>({w,i})).filter(({w})=>wCat==='all'||(svcOf(w)||{}).cat===wCat);}
 function renderWorks(){
   const cats=[['all',t('الكل','All')],...Object.entries(S.CATS).map(([k,c])=>[k,L==='en'?c[1]:c[0]])];
   $('#wf').innerHTML=cats.map(([k,n])=>`<button class="chip" data-w="${k}" aria-pressed="${k===wCat}">${n}</button>`).join('');
   $('#works-list').innerHTML=workList().map(({w,i})=>{const sv=svcOf(w), nm=sv?(L==='en'?sv.en[0]:sv.name):(L==='en'&&w.en?w.en[0]:w.title);
-    return `<button class="work" data-i="${i}"><div class="im"><img src="works/${w.img}-thumb.${w.ext||'webp'}" alt="${nm}" loading="lazy" width="640" height="480"></div><div class="tx"><b>${nm}</b><small>${L==='en'&&!sv&&w.en?w.en[1]:w.title}</small></div></button>`;}).join('');
+    return `<button class="work" data-i="${i}"><div class="im"><img src="works/${w.img}-thumb.${w.ext||'webp'}" alt="${nm}" loading="lazy" width="640" height="480">${w.real?`<span class="realtag">${t('شغل حقيقي','Real work')}</span>`:''}</div><div class="tx"><b>${nm}</b><small>${L==='en'&&w.en?(sv?w.en[0]:w.en[1]):w.title}</small></div></button>`;}).join('');
   wl&&(wl.scrollLeft=0);
 }
 $('#wf').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;wCat=b.dataset.w;renderWorks();});
@@ -625,7 +616,7 @@ $('#grid').addEventListener('click',e=>{const b=e.target.closest('.sample'); if(
 /* ===== عارض الصور ===== */
 let lbL=[],lbI=0,lbRet=null;
 function showLb(){const w=lbL[lbI]; $('#lbImg').src=`works/${w.img}.${w.ext||'webp'}`; $('#lbImg').alt=w.title; $('#lbT').textContent=L==='en'&&w.en?w.en[0]:w.title; $('#lbD').textContent=L==='en'&&w.en?w.en[1]:w.desc;
-  $('#lbLive').hidden=!w.live; if(w.live) $('#lbLive').href=w.live; $('#lbOrder').hidden=!!w.noOrder; $('#lbOrder').href=w.svc?`order.html?s=${w.svc}`:'order.html'; $('#lbNav').hidden=lbL.length<2; $('#lbC').textContent=`${lbI+1} / ${lbL.length}`;}
+  $('#lbLive').hidden=!w.live; if(w.live) $('#lbLive').href=w.live; $('#lbOrder').hidden=!!w.noOrder; {const sv=S.SERVICES.concat(S.PACKAGES).find(x=>x.id===w.svc); $('#lbOrder').href=sv?S.waOrder(sv,L==='en'):S.wa(t('مرحبًا سين، أبغى أطلب مثل: ','Hi Seen, I want something like: ')+(L==='en'&&w.en?w.en[0]:w.title)); $('#lbOrder').dataset.wa=w.svc||'sample';} $('#lbNav').hidden=lbL.length<2; $('#lbC').textContent=`${lbI+1} / ${lbL.length}`;}
 function openLb(list,i,ret){lbL=list;lbI=i;lbRet=ret;showLb();$('#lb').hidden=false;document.body.style.overflow='hidden';$('#lbX').focus();}
 function closeLb(){$('#lb').hidden=true;document.body.style.overflow='';lbRet&&lbRet.focus();}
 $('#lbX').addEventListener('click',closeLb); $('#lb').addEventListener('click',e=>{if(e.target.id==='lb')closeLb();});
@@ -635,11 +626,11 @@ $('#credDoc').addEventListener('click',e=>openLb([{img:'freelance-doc',noOrder:1
 
 /* ===== الباقات ===== */
 function renderPkgs(){
-  const cards=S.PACKAGES.map(p=>{const nm=L==='en'?p.en[0]:p.name, items=L==='en'?p.en[1]:p.items;
-    return `<div class="pkg${p.hot?' feat':''}">${p.hot?`<span class="tag ribbon">${t('الأكثر طلبًا','Best seller')}</span>`:p.isNew?`<span class="tag new ribbon">${t('جديد','New')}</span>`:''}
-    <h3>${nm}</h3><div class="pr">${p.from?`<span>${t('تبدأ من','From')}</span>`:''}<b>${p.price}</b><span>${t('ر.س','SAR')}</span>${p.was?`<s>${p.was}</s>`:''}</div>${p.was?`<span class="save">${t('وفّر','Save')} ${p.was-p.price} ${t('ر.س','SAR')}</span>`:''}
+  const cards=[...S.PACKAGES].sort((a,b)=>!!b.hot-!!a.hot).map(p=>{const nm=L==='en'?p.en[0]:p.name, items=L==='en'?p.en[1]:p.items;
+    return `<div class="pkg${p.hot?' feat':''}">${p.hot?`<span class="tag ribbon">${t('نرشّحها لك','Our pick')}</span>`:''}
+    <h3>${nm}</h3><div class="pr">${p.from?`<span>${t('تبدأ من','From')}</span>`:''}<b>${p.price}</b><span>${t('ر.س','SAR')}</span></div>${p.was?`<span class="alone">${t(`لو طلبت خدماتها متفرقة: ${p.was} ر.س`,`Ordered separately: ${p.was} SAR`)}</span><span class="save">${t('وفّر','Save')} ${p.was-p.price} ${t('ر.س','SAR')}</span>`:''}
     <ul>${items.map(i=>`<li>${ICO('check')}<span>${i}</span></li>`).join('')}</ul>
-    <a class="btn ${p.hot?'btn-gold':'btn-primary'}" href="order.html?s=${p.id}">${t('اطلب الباقة','Order package')}</a>${p.page?`<a class="det" href="${p.page}">${t('تفاصيل الباقة','Package details')}</a>`:''}</div>`;});
+    ${waA(p,'btn '+(p.hot?'btn-gold':'btn-primary'),t('اطلب الباقة','Order package'))}${p.page?`<a class="det" href="${p.page}">${t('تفاصيل الباقة','Package details')}</a>`:''}</div>`;});
   const fw=S.SERVICES.find(s=>s.id==='full-website');
   if(fw){
     const pr=S.dp(fw.price), save=fw.price-pr;
@@ -649,7 +640,7 @@ function renderPkgs(){
     cards.push(`<div class="pkg"><span class="tag new ribbon">${t('جديد · للمشاريع','New · For business')}</span>
     <h3>${L==='en'?fw.en[0]:fw.name}</h3><div class="pr"><b>${pr}</b><span>${t('ر.س','SAR')}</span>${save?`<s>${fw.price}</s>`:''}</div><span class="save">${save?`${t('وفّر','Save')} ${save} ${t('ر.س','SAR')}`:t('شامل الدومين ومنيو باركود','Domain & QR menu included')}</span>
     <ul>${fwItems.map(i=>`<li>${ICO('check')}<span>${i}</span></li>`).join('')}</ul>
-    <a class="btn btn-primary" href="order.html?s=full-website">${t('اطلب الموقع','Order website')}</a><a class="det" href="full-website.html">${t('تفاصيل الخدمة والنموذج الحي','Details & live demo')}</a></div>`);
+    ${waA(fw,'btn btn-primary',t('اطلب الموقع','Order website'))}<a class="det" href="full-website.html">${t('تفاصيل الخدمة والنموذج الحي','Details & live demo')}</a></div>`);
   }
   $('#pkgs').innerHTML=cards.join('');
 }
@@ -681,18 +672,19 @@ let io; function observe(){ if(!('IntersectionObserver' in window)){document.que
   document.querySelectorAll('.rv:not(.in)').forEach(e=>io.observe(e)); }
 
 function renderPromo(){ const el=$('#promo'); el.hidden=!S.DISCOUNT; if(!S.DISCOUNT) return; const left=Math.ceil((Date.parse(S.DISCOUNT_END)-Date.now())/864e5); const when=left<=1?'ينتهي الليلة':left===2?'باقي يومين':`باقي ${left} أيام`; el.innerHTML=t(`🎉 عرض الافتتاح: خصم <b>${S.DISCOUNT}%</b> على كل الخدمات لين الخميس 3 ديسمبر · ${when}`,`🎉 Opening offer: <b>${S.DISCOUNT}% off</b> every service until Thursday 3 December`); }
-function renderAuto(){ const a=S.SERVICES.filter(s=>s.cat==='automation'); $('#autoGrid').innerHTML=a.map(s=>`<a class="auto-card" href="${s.page}"><i>${ICO(s.icon)}</i><b>${L==='en'?s.en[0]:s.name}</b><span>${L==='en'?s.en[1]:s.desc}</span></a>`).join(''); }
-function renderAll(){ renderPromo(); setWa(); renderMarquee(); renderAud(); renderServices(); renderAuto(); renderWorks(); renderPkgs(); renderReviews(); S.paintCart&&S.paintCart(); }
+function renderAll(){ renderPromo(); setWa(); renderMarquee(); renderAud(); renderServices(); renderWorks(); renderPkgs(); renderReviews(); S.paintCart&&S.paintCart(); }
 applyLang(); observe(); loadReviews();
+{ const f=$('.fab'); if('IntersectionObserver' in window) new IntersectionObserver(e=>f.classList.toggle('off',e[0].isIntersecting),{rootMargin:'-35% 0px -35% 0px'}).observe($('#services')); }
 /* رابط مباشر لقسم خدمات: ‎?cat=teachers (المفاتيح من SEEN.CATS) */
 (function(){ const c=new URLSearchParams(location.search).get('cat'); if(!c||!Object.hasOwn(S.CATS,c)) return;
-  cur=c; showAll=true; renderServices(); if('scrollRestoration' in history) history.scrollRestoration='manual';
+  cur=c; showAll=true; renderServices(); { const f=$('#filters'), b=f.querySelector('[aria-pressed=true]'); if(b) f.scrollLeft+=b.getBoundingClientRect().left+b.offsetWidth/2-f.getBoundingClientRect().left-f.clientWidth/2; } if('scrollRestoration' in history) history.scrollRestoration='manual';
   let moved=false; ['wheel','touchstart','keydown'].forEach(e=>addEventListener(e,()=>moved=true,{once:true,passive:true}));
-  const go=()=>{ if(!moved) $('#services').scrollIntoView({behavior:'instant'}); };
+  $('#services').classList.add('direct');
+  const go=()=>{ if(!moved) $('#services .sec-head').scrollIntoView({behavior:'instant'}); };
   go(); addEventListener('load',go); document.fonts&&document.fonts.ready.then(go);
 })();
 })();
 </script>
-<script src="assets/stats.js?v=202612051408" defer></script>
+<script src="assets/stats.js?v=202612282303" defer></script>
 </body>
 </html>

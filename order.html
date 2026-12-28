@@ -11,7 +11,7 @@
 <meta property="og:title" content="سلتك وطلبك | سين"><meta property="og:image" content="https://justseensa.com/og-image.jpg"><meta property="og:locale" content="ar_SA">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=202612051408">
+<link rel="stylesheet" href="assets/site.css?v=202612282303">
 <script>document.documentElement.classList.add('js')</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JFNHEZNBXT"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-JFNHEZNBXT');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me"]');if(a)gtag('event','whatsapp_click',{link_text:(a.textContent||'').trim().slice(0,60),page_path:location.pathname});},true);</script>
@@ -98,6 +98,13 @@
   .nav-btns #back+.nb-total,.nav-btns .nb-total{margin-inline-end:auto}
 }
 .nav-btns .btn-primary{margin-inline-start:auto}
+.nav-btns [hidden]{display:none}
+#waSend{padding-inline:26px;font-size:16.5px}
+.form-alt{all:unset;cursor:pointer;display:block;width:100%;box-sizing:border-box;text-align:center;font-size:14px;color:var(--muted);margin-top:18px;line-height:1.8}
+.form-alt u{color:var(--brand2);font-weight:600}
+.form-alt:focus-visible{outline:2px solid var(--brand2);outline-offset:4px;border-radius:8px}
+.wa-alt{text-align:center;font-size:14px;color:var(--muted);margin:18px 0 0}
+.wa-alt a{color:var(--brand2);font-weight:600}
 .check{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink2);cursor:pointer}
 .check input{width:20px;height:20px;accent-color:var(--brand);margin-top:3px;flex:none}
 aside.sum{position:sticky;top:92px;padding:22px;display:flex;flex-direction:column;gap:12px}
@@ -146,14 +153,14 @@ aside.sum{position:sticky;top:92px;padding:22px;display:flex;flex-direction:colu
 <main class="page">
   <div class="wrap">
     <div class="head">
-      <span class="eyebrow">دقيقتين وتخلص</span>
+      <span class="eyebrow">ضغطة وتخلص</span>
       <h1>سلتك وطلبك</h1>
-      <p>اختر خدمة أو أكثر، اكتب التفاصيل وارفق ملفاتك، ويوصلك رقم طلب تتابع فيه كل خطوة. نتواصل معك على واتساب لتأكيد السعر.</p>
+      <p>اختر خدمة أو أكثر وأرسلها لنا على واتساب، ونأكد لك السعر قبل ما نبدأ.</p>
     </div>
 
     <div class="layout">
       <div>
-        <div class="progress" id="prog"><span class="on">١. السلة</span><span>٢. التفاصيل</span><span>٣. بياناتك</span></div>
+        <div class="progress" id="prog" hidden><span class="on">١. السلة</span><span>٢. التفاصيل</span><span>٣. بياناتك</span></div>
         <form class="card panel" id="form" novalidate>
           <section class="step on" data-step="1">
             <h2>سلتك</h2>
@@ -168,6 +175,7 @@ aside.sum{position:sticky;top:92px;padding:22px;display:flex;flex-direction:colu
             <div class="svc-pick" id="pick"></div>
             </div>
             <p class="err-msg" id="e1" hidden>اختر خدمة وحدة على الأقل</p>
+            <button type="button" class="form-alt" id="toForm">تفضّل تعبّي الطلب هنا وترفق ملفاتك؟ <u>عبّه في الموقع</u></button>
           </section>
 
           <section class="step" data-step="2">
@@ -219,10 +227,12 @@ aside.sum{position:sticky;top:92px;padding:22px;display:flex;flex-direction:colu
             <div class="alert" id="sendErr" hidden></div>
           </section>
 
+          <p class="wa-alt" id="waAlt" hidden>مستعجل؟ <a id="waRest" data-wa="cart" href="#" target="_blank" rel="noopener">كمّلها على واتساب</a></p>
           <div class="nav-btns">
             <button type="button" class="btn btn-ghost" id="back" hidden>رجوع</button>
             <span class="nb-total" id="nbTotal"></span>
-            <button type="button" class="btn btn-primary" id="next">التالي</button>
+            <a class="btn btn-primary" id="waSend" data-wa="cart" href="#" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 21 1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></svg>اطلب على واتساب</a>
+            <button type="button" class="btn btn-primary" id="next" hidden>التالي</button>
           </div>
         </form>
 
@@ -258,10 +268,10 @@ aside.sum{position:sticky;top:92px;padding:22px;display:flex;flex-direction:colu
 </main>
 <div class="toast" id="toast"></div>
 
-<script src="assets/config.js?v=202612051408"></script>
-<script src="assets/catalog.js?v=202612051408"></script>
-<script src="assets/details.js?v=202612051408"></script>
-<script src="assets/cart.js?v=202612051408"></script>
+<script src="assets/config.js?v=202612282303"></script>
+<script src="assets/catalog.js?v=202612282303"></script>
+<script src="assets/details.js?v=202612282303"></script>
+<script src="assets/cart.js?v=202612282303"></script>
 <script>
 (()=>{
 const $=s=>document.querySelector(s), S=window.SEEN, C=S.cart, DB=S.dbReady();
@@ -299,7 +309,7 @@ $('#pick').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)r
   const wasEmpty=!items().length;
   if(C.has(id)) C.remove(id); else { const s=byId(id); C.add(id, s&&s.tiers?s.tiers[0][0]:null); }
   $('#e1').hidden=true; renderAll();
-  if(wasEmpty&&items().length&&!pickOpen&&matchMedia('(max-width:960px)').matches) toast('انضافت للسلة ✓ اضغط «التالي» تحت');});
+  if(wasEmpty&&items().length&&!pickOpen&&matchMedia('(max-width:960px)').matches) toast('انضافت للسلة ✓ أرسلها من الزر تحت');});
 let pickOpen=false;
 function syncPick(){ const has=items().length>0, show=!has||pickOpen; $('#pickBox').hidden=!show; $('#pickOpen').hidden=show; }
 $('#pickOpen').addEventListener('click',()=>{ pickOpen=true; syncPick(); $('#pickBox').scrollIntoView({behavior:'smooth',block:'start'}); });
@@ -337,13 +347,23 @@ function renderSum(){
   if(cpn&&total){ const off=total-afterCpn(total); $('#sumItems').insertAdjacentHTML('beforeend',`<div class="disc"><span>كود ${esc(cpn.code)} (${cpn.pct}%)</span><span>-${off} ر.س</span></div>`); total=afterCpn(total); }
   $('#sumTotal').textContent=total?`${total} ر.س${hasQ?' +':''}`:(hasQ?'حسب النطاق':'0 ر.س');
   $('#nbTotal').innerHTML=it.length?`${it.length===1?'خدمة وحدة':it.length===2?'خدمتين':it.length+' خدمات'}<b>${$('#sumTotal').textContent}</b>`:'';
-  $('#qInfo').hidden=!hasQ;
+  $('#qInfo').hidden=!hasQ; setWaSend();
   const needs=it.map(({s})=>[s,((S.DETAILS||{})[s.id]||{}).need||[]]).filter(([,n])=>n.length);
   $('#needBox').hidden=!needs.length;
   $('#needList').innerHTML=needs.map(([s,n])=>needs.length>1?`<em>${esc(s.name)}:</em> ${n.map(esc).join('، ')}<br>`:n.map(esc).join('، ')).join('');
   const first=it[0]&&it[0].s;
   $('#details').placeholder=first?`اكتب وش تحتاج في «${first.name}» بالضبط، وأي متطلبات أو تفضيلات.`:'اكتب وش تحتاج بالتفصيل.';
 }
+/* الطلب بضغطة: السلة تنرسل على واتساب والعميل يكمّل التفاصيل هناك */
+function cartText(){
+  const it=items().map(({s,tier})=>({name:s.name,tier,price:unit(s,tier),fixed:!!tier||(s.pkg&&!s.from)})), total=it.reduce((a,x)=>a+(x.price||0),0), d=$('#details').value.trim();
+  if(!it.length) return 'مرحبًا سين، أبغى أطلب: ';
+  return ['مرحبًا سين، أبغى أطلب:', ...it.map(x=>`• ${x.name}${x.tier?` (${x.tier})`:''}${x.price!=null?` - ${x.fixed?'':'من '}${x.price} ر.س`:' - حسب النطاق'}`),
+    it.length>1&&total?`المجموع التقديري: ${total} ر.س`:null, cpn?`كود الخصم: ${cpn.code} (${cpn.pct}%)`:null].filter(Boolean).join('\n')+`\n\nتفاصيل طلبي: ${d}`;
+}
+function setWaSend(){ const u=S.wa(cartText()); $('#waSend').href=u; $('#waRest').href=u; }
+$('#details').addEventListener('input',()=>setWaSend());
+$('#toForm').addEventListener('click',()=>{ if(valid(1)) go(2); });
 function renderAll(){ renderCart(); renderPick(); renderSum(); }
 document.addEventListener('seen-cart',()=>{renderCart();renderSum();});
 
@@ -392,6 +412,7 @@ drop.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
 function go(n){
   step=n; document.querySelectorAll('.step').forEach(s=>s.classList.toggle('on',+s.dataset.step===n));
   document.querySelectorAll('#prog span').forEach((s,i)=>s.classList.toggle('on',i<n));
+  $('#prog').hidden=n===1; $('#waSend').hidden=n!==1; $('#next').hidden=n===1; $('#waAlt').hidden=n===1; setWaSend();
   $('#back').hidden=n===1; $('#next').textContent=n===3?'أرسل الطلب':'التالي';
   scrollTo({top:0,behavior:'smooth'});
 }
@@ -459,6 +480,6 @@ renderAll(); setWhen('asap');
 const preC=new URLSearchParams(location.search).get('coupon'); if(preC){ $('#cpn').value=preC; applyCpn(preC); }
 })();
 </script>
-<script src="assets/stats.js?v=202612051408" defer></script>
+<script src="assets/stats.js?v=202612282303" defer></script>
 </body>
 </html>
