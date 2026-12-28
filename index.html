@@ -33,8 +33,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="works/cv-ats-ar-thumb.webp" fetchpriority="high">
-<link rel="stylesheet" href="assets/site.css?v=202612282303">
+<link rel="preload" as="image" href="works/hero-1.webp" fetchpriority="high">
+<link rel="stylesheet" href="assets/site.css?v=202612282316">
 <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('seen-lang')==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr'}}catch(e){}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JFNHEZNBXT"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-JFNHEZNBXT');
@@ -271,7 +271,6 @@ html[dir="ltr"] .marquee .track{animation-name:mq-l}@keyframes mq-l{to{transform
   .final{border-radius:26px;padding:36px 20px}
   .collage{max-width:300px}
   .aud small{font-size:12.5px}
-  .aud button:last-child{grid-column:auto}
   .hero h1 em::after{height:.22em}
   .trackln{margin-top:12px;font-size:14px}
   /* تقصير الصفحة: الباقات والأتمتة بالسحب الجانبي، والخطوات شبكة صغيرة */
@@ -302,7 +301,6 @@ html[dir="ltr"] .marquee .track{animation-name:mq-l}@keyframes mq-l{to{transform
       <a href="#services" data-en="Services">الخدمات</a>
       <a href="#works" data-en="Our work">أعمالنا</a>
       <a href="#how" data-en="How it works">كيف نعمل</a>
-      <a href="business.html#automation" data-en="Automation">الأتمتة</a>
       <a href="#packages" data-en="Packages">الباقات</a>
       <a href="business.html" data-en="For companies">للشركات</a>
       <a href="#creds" data-en="About">من نحن</a>
@@ -338,9 +336,9 @@ html[dir="ltr"] .marquee .track{animation-name:mq-l}@keyframes mq-l{to{transform
       </div>
     </div>
     <div class="collage" aria-hidden="true">
-      <figure class="c1"><img src="works/s-course-projects.jpg" alt="" width="640" height="800" fetchpriority="high"></figure>
-      <figure class="c2"><img src="works/s-research.jpg" alt="" width="640" height="800"></figure>
-      <figure class="c3"><img src="works/s-presentations-thumb.jpg" alt="" width="640" height="480"></figure>
+      <figure class="c1"><img src="works/hero-1.webp" alt="" width="600" height="766" fetchpriority="high"></figure>
+      <figure class="c2"><img src="works/hero-2.webp" alt="" width="520" height="577"></figure>
+      <figure class="c3"><img src="works/hero-3.webp" alt="" width="520" height="324"></figure>
       <div class="float-card fc1"><i>✦</i><div><span data-en="Real references">بحث بمراجع حقيقية</span><small data-en="Formatted to your university">بتنسيق جامعتك</small></div></div>
       <div class="float-card fc2"><i>✓</i><div><span data-en="Pay after preview">ادفع الباقي بعد المعاينة</span><small data-en="Orders from 100 SAR">للطلبات من 100 ر.س</small></div></div>
     </div>
@@ -524,10 +522,10 @@ html[dir="ltr"] .marquee .track{animation-name:mq-l}@keyframes mq-l{to{transform
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="assets/config.js?v=202612282303"></script>
-<script src="assets/catalog.js?v=202612282303"></script>
-<script src="assets/cart.js?v=202612282303"></script>
-<script src="assets/samples.js?v=202612282303"></script>
+<script src="assets/config.js?v=202612282316"></script>
+<script src="assets/catalog.js?v=202612282316"></script>
+<script src="assets/cart.js?v=202612282316"></script>
+<script src="assets/samples.js?v=202612282316"></script>
 <script>
 (()=>{
 const $=s=>document.querySelector(s), S=window.SEEN;
@@ -555,7 +553,7 @@ const waA=(s,cls,label)=>`<a class="${cls}" href="${S.waOrder(s,L==='en')}" data
 function renderMarquee(){ const names=S.SERVICES.map(s=>L==='en'?s.en[0]:s.name); const html=names.map(n=>`<span>${n}</span>`).join(''); $('#mq').innerHTML=html+html; }
 
 /* ===== لمن نخدم ===== */
-const AUD={students:['بحوث وعروض وملخصات','Research, slides, summaries'],careers:['سيرة ولينكدإن ومقابلات','CV, LinkedIn, interviews'],teachers:['ملف إنجاز وتحاضير','Portfolios and lesson plans'],business:['بروفايل وعرض مستثمرين','Profiles and pitch decks'],design:['شعارات وتصاميم ومواقع','Logos, design, websites'],automation:['طلبات ومواعيد وتقارير تلقائية','Orders, bookings, reports on autopilot']};
+const AUD={students:['بحوث وعروض وملخصات','Research, slides, summaries'],careers:['سيرة ولينكدإن ومقابلات','CV, LinkedIn, interviews'],teachers:['ملف إنجاز وتحاضير','Portfolios and lesson plans'],business:['مواقع ومتاجر وهوية وأتمتة','Websites, stores, branding, automation'],design:['شعارات وتصاميم ومواقع','Logos, design, websites']};
 function renderAud(){
   $('#aud').innerHTML=Object.entries(S.CATS).map(([k,c])=>`<button data-cat="${k}"><i>${ICO(c[2])}</i><b>${L==='en'?c[1]:c[0]}</b><small>${t(...AUD[k])}</small></button>`).join('');
 }
@@ -676,7 +674,7 @@ function renderAll(){ renderPromo(); setWa(); renderMarquee(); renderAud(); rend
 applyLang(); observe(); loadReviews();
 { const f=$('.fab'); if('IntersectionObserver' in window) new IntersectionObserver(e=>f.classList.toggle('off',e[0].isIntersecting),{rootMargin:'-35% 0px -35% 0px'}).observe($('#services')); }
 /* رابط مباشر لقسم خدمات: ‎?cat=teachers (المفاتيح من SEEN.CATS) */
-(function(){ const c=new URLSearchParams(location.search).get('cat'); if(!c||!Object.hasOwn(S.CATS,c)) return;
+(function(){ let c=new URLSearchParams(location.search).get('cat'); if(c==='automation') c='business'; if(!c||!Object.hasOwn(S.CATS,c)) return;
   cur=c; showAll=true; renderServices(); { const f=$('#filters'), b=f.querySelector('[aria-pressed=true]'); if(b) f.scrollLeft+=b.getBoundingClientRect().left+b.offsetWidth/2-f.getBoundingClientRect().left-f.clientWidth/2; } if('scrollRestoration' in history) history.scrollRestoration='manual';
   let moved=false; ['wheel','touchstart','keydown'].forEach(e=>addEventListener(e,()=>moved=true,{once:true,passive:true}));
   $('#services').classList.add('direct');
@@ -685,6 +683,6 @@ applyLang(); observe(); loadReviews();
 })();
 })();
 </script>
-<script src="assets/stats.js?v=202612282303" defer></script>
+<script src="assets/stats.js?v=202612282316" defer></script>
 </body>
 </html>

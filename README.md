@@ -1,11 +1,8 @@
 # سين | Seen
 
-موقع منصّة سين للخدمات المتكاملة — بحوث، عروض تقديمية، سيرة ذاتية ATS، تصاميم، وتجهيزات المعلمين.
+ملفات موقع https://justseensa.com (GitHub Pages).
 
-الموقع: https://justseensa.com
-
-## الملفات
-- `index.html` — صفحة الموقع
-- `works/` — صور قسم «نماذج من أعمالنا»
-- `logo.png` — الشعار
-- `CNAME` — ربط الدومين justseensa.com (لا تحذفه)
+- `index.html` الرئيسية، و`order.html` السلة والطلب، و`track.html` التتبع، و`review.html` التقييم، و`admin.html` لوحة الإدارة.
+- صفحات الخدمات و`assets/details.js` و`llms.txt` تنبني بسكربت، فلا تتعدل يدويًا.
+- `assets/catalog.js` الخدمات والباقات والتصنيفات، و`works/` صور النماذج.
+- `CNAME` يربط الدومين، لا تحذفه.

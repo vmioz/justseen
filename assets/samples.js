@@ -9,6 +9,20 @@ SEEN.SAMPLES = [
 "live": "works/interactive-demo.html"
 },
 {
+"img": "s-small-brand",
+"ext": "jpg",
+"svc": "small-brand",
+"title": "هوية «وهج» للشموع اليدوية",
+"desc": "شعار وألوان وخطوط، صورة وغلاف الحساب، و6 قوالب منشورات"
+},
+{
+"img": "s-salla-store",
+"ext": "jpg",
+"svc": "salla-store",
+"title": "متجر «طين» للفخار اليدوي",
+"desc": "واجهة وبنرات وأقسام ومنتجات مرتبة، على الجوال والكمبيوتر"
+},
+{
 "img": "s-biz-brand-social",
 "ext": "jpg",
 "svc": "biz-brand-social",
@@ -361,8 +375,7 @@ SEEN.SAMPLES = [
 }
 ];
 (function(){
-  var real = (SEEN.WORKS||[]).filter(function(w){ return ['installments','converter','research-review','certificate','companies-50','presentation'].indexOf(w.img)>-1 && !w.demo; });
-  SEEN.WORKS = SEEN.SAMPLES.map(function(s){ var o = {img:s.img, ext:'jpg', title:s.title, desc:s.desc, svc:s.svc}; if (s.live) o.live = s.live; return o; })
-    .concat(real.filter(function(w){ return w.img==='installments'||w.img==='converter'; }));
+  var tools = SEEN.WORKS || [];
+  SEEN.WORKS = SEEN.SAMPLES.map(function(s){ var o = {img:s.img, ext:'jpg', title:s.title, desc:s.desc, svc:s.svc}; if (s.live) o.live = s.live; return o; }).concat(tools);
   SEEN.SERVICES.forEach(function(s){ if (SEEN.SAMPLES.some(function(x){ return x.svc===s.id; })) s.sample = 's-'+s.id; });
 })();
