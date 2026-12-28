@@ -176,7 +176,7 @@ SEEN.findItem = id => SEEN.SERVICES.find(s=>s.id===id) || SEEN.PACKAGES.find(p=>
 SEEN.wa = text => `https://wa.me/${(window.SEEN_CONFIG||{}).WHATSAPP||'966594827253'}?text=${encodeURIComponent(text)}`;
 /* رسالة الطلب المباشر: اسم الخدمة وسعرها، والعميل يكمّل التفاصيل */
 /* جمل تتظلل بالذهبي داخل تقييمات العملاء. لازم تكون نص حرفي من كلام العميل */
-SEEN.REV_HL = ['فعلًا مشروع يرفع الراس'];
+SEEN.REV_HL = ['فعلًا مشروع يرفع الراس', 'أنقذوني وقت الضغط', 'خلصوها بنفس اليوم', 'الموقع سريع ومضبوط', 'وكان افضل مشروع'];
 SEEN.waOrder = (s, en) => {
   const pr = s.quote ? (en ? 'Scoped quote' : 'حسب نطاق العمل') : (s.items ? s.price : s.nodisc ? s.price : SEEN.dp(s.price)) + (en ? ' SAR' : ' ر.س');
   const from = !s.quote && (!s.items || s.from);
