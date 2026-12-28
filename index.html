@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="works/hero-1.webp" fetchpriority="high">
-<link rel="stylesheet" href="assets/site.css?v=202612282340">
+<link rel="stylesheet" href="assets/site.css?v=202612290000">
 <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('seen-lang')==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr'}}catch(e){}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JFNHEZNBXT"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-JFNHEZNBXT');
@@ -187,12 +187,22 @@ html[dir="ltr"] .marquee .track{animation-name:mq-l}@keyframes mq-l{to{transform
 @media (max-width:600px){.pkgs{grid-template-columns:1fr}}
 
 /* التقييمات */
-.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.rev{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:12px}
-.rev .stars{color:var(--gold);letter-spacing:2px}
-.rev p{margin:0;font-size:15.5px;flex:1}
-.rev small{color:var(--muted)}
-@media (max-width:900px){.revs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;align-items:stretch;padding:4px var(--pad) 16px;margin:0 calc(var(--pad) * -1);scrollbar-width:none}.revs::-webkit-scrollbar{display:none}.rev{flex:0 0 84%;scroll-snap-align:center}}
+.revs{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-flow:dense;gap:16px}
+.rev{margin:0;border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:14px;min-width:0;grid-column:span 6;background:#fff;color:var(--ink);box-shadow:0 14px 30px -20px rgba(14,59,44,.4)}
+.rev.w,.rev.n{grid-column:span 3}
+.rev.g{background:#0E3B2C;color:#F6EFDF;box-shadow:none}.rev.s{background:#F1DFB5;color:#2b2410;box-shadow:none}
+.rev .top{display:flex;align-items:center;gap:12px}
+.rev .av{width:44px;height:44px;border-radius:50%;background:#0E3B2C;color:#F1E0B4;display:grid;place-items:center;font:700 18px Alexandria,sans-serif;flex:none}
+.rev .who{line-height:1.5;min-width:0}.rev .who b{display:block;font:700 15.5px/1.5 Alexandria,sans-serif}.rev .who span{font-size:13.5px;opacity:.75}
+.rev .stars{color:#C9A24D;font-size:17px;letter-spacing:1px;line-height:1;margin-inline-start:auto;white-space:nowrap}
+.rev.w .stars,.rev.n .stars{margin:0}.rev.g .stars{color:#E3BE6A}.rev.s .stars{color:#94690c}
+.rev p{margin:0;font-size:16px;line-height:1.95;flex:1;overflow-wrap:anywhere}.rev.w p,.rev.n p{font-weight:600;font-size:15.5px}
+.rev.short p{font:700 22px/1.45 Alexandria,sans-serif}
+.rev mark{background:linear-gradient(transparent 56%,#F3DDA4 56% 94%,transparent 94%);color:inherit;font-weight:600}
+.rev .more{all:unset;cursor:pointer;font-weight:700;font-size:14px;color:#0E3B2C;text-decoration:underline;text-underline-offset:4px;align-self:flex-start}.rev .more:focus-visible{outline:2px solid #C9A24D;outline-offset:3px}.rev.g .more{color:#E7D29A}
+.revcta{text-align:center;margin:22px 0 0}
+.herorev{display:inline-flex;align-items:center;gap:8px;margin:16px 0 0;font-size:14.5px;font-weight:600;color:var(--ink2);text-decoration:none}.herorev[hidden]{display:none}.herorev i{font-style:normal;color:#C9A24D;letter-spacing:1px}
+@media (max-width:900px){.revs{grid-template-columns:repeat(5,1fr);gap:12px}.rev{grid-column:1/-1;padding:20px 18px}.rev.w{grid-column:span 3}.rev.n{grid-column:span 2}.rev.w,.rev.n{gap:12px}.rev.w .stars,.rev.n .stars{font-size:14px;letter-spacing:0}.rev.short.n p{font-size:19px}}
 
 /* الثقة */
 .trust-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:16px}
@@ -263,7 +273,7 @@ html[dir="ltr"] .marquee .track{animation-name:mq-l}@keyframes mq-l{to{transform
   .aud button{padding:16px 14px;gap:8px}
   .aud i{width:42px;height:42px}
   .aud b{font-size:15.5px}
-  .steps,.pkgs,.revs{gap:10px}
+  .steps,.pkgs{gap:10px}
   .step{padding:20px 18px}.step::before{font-size:40px}
   .pkg{padding:22px 18px}
   .ats-band{padding:22px 18px;border-radius:22px;margin-top:28px}
@@ -328,6 +338,7 @@ html[dir="ltr"] .marquee .track{animation-name:mq-l}@keyframes mq-l{to{transform
         <a class="btn btn-primary waStart" href="#" data-wa="general" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 21 1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></svg><span data-en="Order on WhatsApp">اطلب على واتساب</span></a>
         <a class="btn btn-ghost" href="#services" data-en="Browse services">تصفّح الخدمات</a>
       </div>
+      <a class="herorev" id="heroRev" href="#reviews" hidden></a>
       <p class="trackln"><a href="ats.html" data-en="Free CV check">افحص سيرتك مجانًا</a></p>
       <div class="trust">
         <span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span data-en="Licensed freelancer">وثيقة عمل حر رسمية</span></span>
@@ -389,6 +400,7 @@ html[dir="ltr"] .marquee .track{animation-name:mq-l}@keyframes mq-l{to{transform
       <p id="revAvg"></p>
     </div>
     <div class="revs" id="revs"></div>
+    <p class="revcta"><a class="btn btn-primary" id="revOrder" href="#" data-wa="reviews" target="_blank" rel="noopener"></a></p>
   </div>
 </section>
 
@@ -522,10 +534,10 @@ html[dir="ltr"] .marquee .track{animation-name:mq-l}@keyframes mq-l{to{transform
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="assets/config.js?v=202612282340"></script>
-<script src="assets/catalog.js?v=202612282340"></script>
-<script src="assets/cart.js?v=202612282340"></script>
-<script src="assets/samples.js?v=202612282340"></script>
+<script src="assets/config.js?v=202612290000"></script>
+<script src="assets/catalog.js?v=202612290000"></script>
+<script src="assets/cart.js?v=202612290000"></script>
+<script src="assets/samples.js?v=202612290000"></script>
 <script>
 (()=>{
 const $=s=>document.querySelector(s), S=window.SEEN;
@@ -649,12 +661,24 @@ async function loadReviews(){
   if(!S.dbReady()) return;
   try{const c=window.SEEN_CONFIG; const r=await fetch(`${c.SUPABASE_URL}/rest/v1/reviews?select=name,service_name,rating,body,created_at&order=created_at.desc&limit=9`,{headers:{apikey:c.SUPABASE_ANON_KEY,Authorization:`Bearer ${c.SUPABASE_ANON_KEY}`}}); if(r.ok){REV=await r.json(); renderReviews();}}catch(e){}
 }
+document.addEventListener('click',e=>{const m=e.target.closest('.rev .more'); if(!m) return; const p=m.previousElementSibling, h=(S.REV_HL||[]).find(x=>m.dataset.full.includes(x)), x=esc(m.dataset.full); p.innerHTML=h?x.replace(esc(h),`<mark>${esc(h)}</mark>`):x; m.remove();});
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function renderReviews(){
   if(!REV.length) return; $('#reviews').hidden=false;
-  const avg=(REV.reduce((a,r)=>a+r.rating,0)/REV.length).toFixed(1);
+  const avg=(REV.reduce((a,r)=>a+r.rating,0)/REV.length).toFixed(1).replace('.0','');
   $('#revAvg').textContent=t(`متوسط التقييم ${avg} من 5`,`Average rating ${avg} / 5`);
-  $('#revs').innerHTML=REV.map(r=>`<figure class="rev"><span class="stars" aria-label="${r.rating}/5">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</span><p>${esc(r.body)}</p><small>${esc(r.name)} · ${esc(r.service_name||'')}</small></figure>`).join('');
+  /* الأطول يصير البطاقة الكبيرة، والباقي أزواج (عريضة وضيقة) بألوان مختلفة. الكلام مثل ما كتبه العميل، والطويل ينعرض مقطع متصل منه مع زر يفتحه كامل */
+  const HL=S.REV_HL||[], hit=x=>HL.find(h=>x.includes(h)), mk=x=>{const h=hit(x); return h?esc(x).replace(esc(h),`<mark>${esc(h)}</mark>`):esc(x);};
+  const cut=x=>{if(x.length<=190) return null; const h=hit(x); let i=h?x.lastIndexOf('. ',x.indexOf(h))+2:0; if(h&&i<2) i=0; let c=x.slice(i); if(c.length>200) c=c.slice(0,c.lastIndexOf(' ',185))+'…'; return (i?'…':'')+c;};
+  const card=(r,k)=>{const b=String(r.body||''), c=cut(b), st=`<span class="stars" role="img" aria-label="${r.rating}/5">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</span>`, who=`<div class="who"><b>${esc(r.name)}</b><span>${esc(r.service_name||'')}</span></div>`, tx=`<p dir="auto">${mk(c||b)}</p>${c?`<button class="more" type="button" data-full="${esc(b)}">${t('اقرأ الرأي كامل','Read the full review')}</button>`:''}`;
+    return /\b[wn]\b/.test(k)?`<figure class="rev ${k}${b.length<=26?' short':''}">${st}${tx}${who}</figure>`:`<figure class="rev ${k}"><div class="top"><span class="av" aria-hidden="true">${esc(String(r.name||'').trim()[0]||'')}</span>${who}${st}</div>${tx}</figure>`;};
+  const q=[...REV].sort((a,b)=>b.body.length-a.body.length), big=q.filter(r=>r.body.length>120), sm=q.filter(r=>r.body.length<=120); if(!big.length) big.push(sm.shift());
+  const out=big.slice(0,1).map(r=>card(r,'')); let f=0;
+  while(sm.length>1){const w=sm.shift(), n=sm.pop(), A=card(w,'w '+(f%2?'s':'g')), B=card(n,'n '+(f%2?'g':'s')); out.push(...(f%2?[B,A]:[A,B])); f++;}
+  big.slice(1).concat(sm).forEach(r=>out.push(card(r,'')));
+  $('#revs').innerHTML=out.join('');
+  $('#revOrder').innerHTML=ICO('whatsapp')+`<span>${t('أبغى شغل مثلهم','I want work like this')}</span>`; $('#revOrder').href=S.wa(t('مرحبًا سين، شفت آراء عملائكم وأبغى أطلب: ','Hi Seen, I saw your reviews and want to order: '));
+  if(REV.length>2){const h=$('#heroRev'); h.hidden=false; h.innerHTML=`<i aria-hidden="true">★★★★★</i>${t(`${avg} من 5 حسب تقييمات عملائنا`,`${avg} / 5 from our clients`)}`;}
   observe();
 }
 
@@ -683,6 +707,6 @@ applyLang(); observe(); loadReviews();
 })();
 })();
 </script>
-<script src="assets/stats.js?v=202612282340" defer></script>
+<script src="assets/stats.js?v=202612290000" defer></script>
 </body>
 </html>
