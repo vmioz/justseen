@@ -204,3 +204,6 @@ button.cta{font-family:inherit}
 .ideas{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ideas div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:13px 16px}.ideas b{display:block;font-size:15.5px}.ideas span{color:var(--ink2);font-size:14.5px}
 .plist{margin:0 0 8px;padding-inline-start:20px}.plist li{margin:6px 0;color:var(--ink2)}.plist b{color:var(--ink)}.lead2{margin:0 0 10px;color:var(--ink2)}
 @media (max-width:760px){.subj{grid-template-columns:1fr 1fr}.ideas{grid-template-columns:1fr}.ex .exq,.ex .exr{padding:16px}.ex ol{padding:4px 16px}.ex li{padding:14px 40px 14px 0}.ex code{font-size:14.5px;white-space:normal;overflow-wrap:anywhere}.ex pre{font-size:12px;padding:14px 12px;margin-right:-40px}.ex table{margin-right:-40px;width:calc(100% + 40px)}}
+.pex{margin:14px 0 4px;border:1px solid var(--line);border-radius:16px;padding:12px 16px;background:var(--bg);max-width:460px}.pex b{font:700 14px var(--f-head)}
+.pex ul{list-style:none;margin:6px 0 4px;padding:0}.pex li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line2);font-size:15.5px}.pex li:last-child{border:0}.pex strong{white-space:nowrap;color:var(--brand)}.pex small{color:var(--muted);font-size:13px}
+@media (max-width:760px){.pex{max-width:none}}

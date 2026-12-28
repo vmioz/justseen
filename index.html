@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="works/hero-1.webp" fetchpriority="high">
-<link rel="stylesheet" href="assets/site.css?v=202612290019">
+<link rel="stylesheet" href="assets/site.css?v=202612290026">
 <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('seen-lang')==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr'}}catch(e){}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JFNHEZNBXT"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-JFNHEZNBXT');
@@ -69,12 +69,12 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 @media (max-width:520px){.hero .ctas .btn{flex:1 1 100%}.collage{max-width:340px}.fc2{display:none}}
 
 /* شريط متحرك */
-.marquee{border-block:1px solid var(--line);background:var(--surface);overflow:hidden;padding:16px 0}
-.marquee .track{display:flex;gap:44px;width:max-content;animation:mq 42s linear infinite}
-.marquee span{display:inline-flex;align-items:center;gap:44px;font-family:var(--f-head);font-weight:600;font-size:17px;color:var(--ink2);white-space:nowrap}
+.marquee{border-block:1px solid var(--line);background:var(--surface);overflow:hidden;padding:16px 0;contain:content}
+.marquee .track{display:flex;width:max-content;animation:mq 45s linear infinite;will-change:transform;backface-visibility:hidden}.marquee.off .track{animation-play-state:paused}
+.marquee span{display:inline-flex;align-items:center;gap:36px;padding-inline-end:36px;font-family:var(--f-head);font-weight:600;font-size:17px;color:var(--ink2);white-space:nowrap}
 .marquee span::after{content:"✦";color:var(--gold);font-size:13px}
-@keyframes mq{to{transform:translateX(50%)}}
-html[dir="ltr"] .marquee .track{animation-name:mq-l}@keyframes mq-l{to{transform:translateX(-50%)}}
+@keyframes mq{to{transform:translate3d(50%,0,0)}}
+html[dir="ltr"] .marquee .track{animation-name:mq-l}@keyframes mq-l{to{transform:translate3d(-50%,0,0)}}
 @media (prefers-reduced-motion:reduce){.marquee .track{animation:none}}
 
 /* لمن نخدم */
@@ -141,7 +141,7 @@ html[dir="ltr"] .marquee .track{animation-name:mq-l}@keyframes mq-l{to{transform
 @media (max-width:700px){.ats-band{grid-template-columns:1fr;text-align:center;justify-items:center;padding:26px 22px}}
 
 /* الأعمال */
-.works{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px var(--pad) 20px;margin:0 calc(var(--pad) * -1);scrollbar-width:thin}
+.works{display:flex;gap:16px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;padding:4px var(--pad) 20px;margin:0 calc(var(--pad) * -1);scrollbar-width:thin}
 .work{all:unset;cursor:pointer;flex:0 0 clamp(230px,26vw,300px);scroll-snap-align:start;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .25s var(--ease),box-shadow .25s}
 .work:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
 .work .im{aspect-ratio:4/3;background:var(--bg2);overflow:hidden}
@@ -259,7 +259,7 @@ html[dir="ltr"] .marquee .track{animation-name:mq-l}@keyframes mq-l{to{transform
   .sec-head{margin-bottom:22px}
   .sec-head h2{font-size:26px}
   .sec-head p{font-size:15px}
-  .marquee{padding:12px 0}.marquee span{font-size:15px;gap:30px}
+  .marquee{padding:12px 0}.marquee span{font-size:15px;gap:22px;padding-inline-end:22px}
   .svc-tools{gap:10px;margin-bottom:16px}
   .svc-tools .chips{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(var(--pad) * -1);padding:2px var(--pad) 6px;scrollbar-width:none;width:calc(100% + var(--pad) * 2)}
   .svc-tools .chips::-webkit-scrollbar{display:none}
@@ -535,10 +535,10 @@ html[dir="ltr"] .marquee .track{animation-name:mq-l}@keyframes mq-l{to{transform
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="assets/config.js?v=202612290019"></script>
-<script src="assets/catalog.js?v=202612290019"></script>
-<script src="assets/cart.js?v=202612290019"></script>
-<script src="assets/samples.js?v=202612290019"></script>
+<script src="assets/config.js?v=202612290026"></script>
+<script src="assets/catalog.js?v=202612290026"></script>
+<script src="assets/cart.js?v=202612290026"></script>
+<script src="assets/samples.js?v=202612290026"></script>
 <script>
 (()=>{
 const $=s=>document.querySelector(s), S=window.SEEN;
@@ -563,7 +563,11 @@ function setWa(){ const u=S.wa(t('مرحبًا سين، عندي استفسار'
 const waA=(s,cls,label)=>`<a class="${cls}" href="${S.waOrder(s,L==='en')}" data-wa="${s.id}" target="_blank" rel="noopener">${ICO('whatsapp')}${label}</a>`;
 
 /* ===== الشريط ===== */
-function renderMarquee(){ const names=S.SERVICES.map(s=>L==='en'?s.en[0]:s.name); const html=names.map(n=>`<span>${n}</span>`).join(''); $('#mq').innerHTML=html+html; }
+/* شريط خفيف: 12 خدمة بس. قبل كان فيه كل الخدمات بعرض 23 ألف بكسل، وهذا يعلّق الجوال */
+const MQ=['homework','research','course-projects','presentations','cv','summaries','tech-projects','stats-analysis','linkedin','teacher-portfolio','logo','full-website'];
+function renderMarquee(){ const html=MQ.map(i=>S.SERVICES.find(s=>s.id===i)).filter(Boolean).map(s=>`<span>${L==='en'?s.en[0]:s.name}</span>`).join(''), m=$('#mq'); m.innerHTML=html.repeat(innerWidth>1500?4:2);
+  const set=()=>{m.style.animationDuration=Math.round(m.scrollWidth/2/42)+'s';}; set(); document.fonts&&document.fonts.ready.then(set);
+  if(!m._io&&'IntersectionObserver' in window){m._io=new IntersectionObserver(e=>m.parentElement.classList.toggle('off',!e[0].isIntersecting)); m._io.observe(m.parentElement);} }
 
 /* ===== لمن نخدم ===== */
 const AUD={students:['بحوث وعروض وملخصات','Research, slides, summaries'],careers:['سيرة ولينكدإن ومقابلات','CV, LinkedIn, interviews'],teachers:['ملف إنجاز وتحاضير','Portfolios and lesson plans'],business:['مواقع ومتاجر وهوية وأتمتة','Websites, stores, branding, automation'],design:['شعارات وتصاميم ومواقع','Logos, design, websites']};
@@ -614,7 +618,7 @@ function renderWorks(){
   const cats=[['all',t('الكل','All')],...Object.entries(S.CATS).map(([k,c])=>[k,L==='en'?c[1]:c[0]])];
   $('#wf').innerHTML=cats.map(([k,n])=>`<button class="chip" data-w="${k}" aria-pressed="${k===wCat}">${n}</button>`).join('');
   $('#works-list').innerHTML=workList().map(({w,i})=>{const sv=svcOf(w), nm=sv?(L==='en'?sv.en[0]:sv.name):(L==='en'&&w.en?w.en[0]:w.title);
-    return `<button class="work" data-i="${i}"><div class="im"><img src="works/${w.img}-thumb.${w.ext||'webp'}" alt="${nm}" loading="lazy" width="640" height="480">${w.real?`<span class="realtag">${t('شغل حقيقي','Real work')}</span>`:''}</div><div class="tx"><b>${nm}</b><small>${L==='en'&&w.en?(sv?w.en[0]:w.en[1]):w.title}</small></div></button>`;}).join('');
+    return `<button class="work" data-i="${i}"><div class="im"><img src="works/${w.img}-thumb.${w.ext||'webp'}" alt="${nm}" loading="lazy" decoding="async" width="640" height="480">${w.real?`<span class="realtag">${t('شغل حقيقي','Real work')}</span>`:''}</div><div class="tx"><b>${nm}</b><small>${L==='en'&&w.en?(sv?w.en[0]:w.en[1]):w.title}</small></div></button>`;}).join('');
   wl&&(wl.scrollLeft=0);
 }
 $('#wf').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;wCat=b.dataset.w;renderWorks();});
@@ -713,6 +717,6 @@ applyLang(); observe(); loadReviews();
 })();
 })();
 </script>
-<script src="assets/stats.js?v=202612290019" defer></script>
+<script src="assets/stats.js?v=202612290026" defer></script>
 </body>
 </html>

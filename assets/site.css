@@ -158,3 +158,5 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 @media (max-width:430px){.hdr-act{gap:6px}.hdr-act .cartbtn,.hdr-act .lang-btn,.hdr-act .burger{width:36px;height:36px}.logo{min-width:0}.logo small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34vw}}
 @media (max-width:370px){.logo small{display:none}}
 @media (max-width:430px){.logo small{display:none}}
+/* الجوال: هيدر بدون تأثير الضباب، أخف على السحب */
+@media (max-width:900px){.hdr{background:rgba(247,243,236,.97);backdrop-filter:none;-webkit-backdrop-filter:none}}
