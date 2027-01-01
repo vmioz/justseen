@@ -156,8 +156,23 @@ SEEN.PACKAGES = [
 /* ترتيب العرض: اللي ينطلب فعلًا أول (من لوحة الطلبات، ديسمبر 2026)، والباقي على ترتيبه */
 SEEN.TOP = ['homework','course-projects','presentations','research','summaries','tech-projects','cv','linkedin','teacher-portfolio','lesson-presentation','full-website','small-brand','salla-store'];
 
-/* أعمال حقيقية لعملاء وافقوا على عرضها (بدون أسماء وشعارات): {img,svc,title,desc,en}. الصور في works/ */
-SEEN.REAL = [].map(w=>Object.assign(w,{ext:'jpg',real:true}));
+/* أعمال حقيقية لعملاء بدون أسماء: {img,svc,title,desc,en}. real:false = نموذج من تصميمنا. الصور في works/ */
+SEEN.REAL = [
+  {img:'r-abaya-site',svc:'landing-page',title:'موقع طلب لمشروع عبايات',desc:'تشكيلة وجدول مقاسات تفاعلي، والطلب يوصل واتساب جاهز',en:['Order site for an abaya brand','Collection, interactive size guide, orders sent to WhatsApp']},
+  {img:'r-ai-ad',svc:'course-projects',title:'مشروع مقرر: إعلان كامل بالذكاء الاصطناعي',desc:'فكرة وسكربت ومشاهد وصور وعرض تقديمي لمشروع جامعي',en:['Course project: a full AI-made ad','Concept, script, storyboard, visuals and slides']},
+  {img:'r-law-summary',svc:'summaries',title:'ملخص كتاب العقود التجارية',desc:'كتاب جامعي صار ملخص مرتب بالتعريفات والمقارنات وأسئلة المراجعة',en:['Commercial contracts book summary','A university book turned into a clear summary']},
+  {img:'r-company-identity',svc:'biz-brand-social',title:'هوية شركة في قطاع الطاقة',desc:'استخدامات الشعار والألوان وبطاقة العمل',en:['Energy company identity','Logo use, colours and business card']},
+  {img:'r-beads-identity',svc:'small-brand',title:'هوية متجر سبح',desc:'ألوان وخطوط وتغليف من روح المكان',en:['Prayer beads brand identity','Colours, type and packaging']},
+  {img:'r-facts-lesson',svc:'lesson-presentation',title:'درس الحقائق المترابطة',desc:'قصة وصور ومثلث الأعداد لطلاب الصف الثاني',en:['Related facts lesson','A story-led grade 2 lesson']},
+  {img:'r-physics-summary',svc:'summaries',title:'ملخص فيزياء جامعية',desc:'شرح وقوانين ومسائل محلولة، عربي وإنجليزي',en:['University physics summary','Notes, laws and solved problems, Arabic and English']},
+  {img:'r-pr-program',svc:'course-projects',title:'برنامج علاقات عامة كامل',desc:'أهداف ورسالة وأنشطة وتقويم لمشروع مقرر',en:['A full PR program','Goals, message, activities and evaluation']},
+  {img:'r-math-lesson',svc:'lesson-presentation',title:'درس رياضيات تفاعلي للصف الثاني',desc:'قصة وشرح بصري خطوة بخطوة ومسابقة داخل العرض',en:['Interactive grade 2 math lesson','Story, visual steps and an in-class quiz']},
+  {img:'r-store',svc:'salla-store',title:'تصميم متجر سبح يدوية',desc:'واجهة ومنتجات بهوية من روح المكان',en:['Handmade prayer beads store','Storefront and products with a sense of place']},
+  {img:'r-java-project',svc:'tech-projects',title:'مشروع برمجي: نظام تأجير سيارات',desc:'كود كامل بجافا مع صور التشغيل والنتائج',en:['Programming project: vehicle rental system','Full Java code with run screenshots and results']},
+  {img:'r-contractor-site',svc:'landing-page',title:'موقع مؤسسة مقاولات',desc:'واجهة رئيسية واضحة وزر طلب عرض سعر',en:['Contractor website','Clear hero section with a quote request button']},
+  {img:'r-corporate-post',svc:'biz-brand-social',title:'منشور رسمي لشركة في قطاع الطاقة',desc:'تصميم رسمي بألوان الشركة ورسالتها',en:['Energy company social post','Formal design in the company colours']},
+  {img:'r-coffee-store',svc:'salla-store',real:false,title:'نموذج متجر قهوة مختصة',desc:'واجهة وصفحة منتج وتجربة جوال بهوية سعودية',en:['Specialty coffee store','Storefront, product page and mobile, with a Saudi look']},
+].map(w=>Object.assign({real:true},w,{ext:'jpg'}));
 
 SEEN.WORKS = [
   {img:'installments',title:'حاسبة تسعير التقسيط',desc:'برنامج يحسب سعر البيع بعد عمولة تابي وتمارا والضريبة',en:['Installment pricing calculator','Selling price after Tabby/Tamara fees and VAT']},

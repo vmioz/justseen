@@ -6,6 +6,7 @@ SEEN.SAMPLES = [
 "svc": "research",
 "title": "بحث: نظرية حارس البوابة",
 "desc": "غلاف بشعار الجامعة، وتطبيقات، ومراجع موثقة في آخره",
+"real": 1,
 "pages": 4
 },
 {
@@ -399,6 +400,6 @@ SEEN.SAMPLES = [
 ];
 (function(){
   var tools = SEEN.WORKS || [];
-  SEEN.WORKS = SEEN.SAMPLES.map(function(s){ var o = {img:s.img, ext:'jpg', title:s.title, desc:s.desc, svc:s.svc}; if (s.live) o.live = s.live; if (s.hide) o.hide = 1; if (s.pages) { o.pages = s.pages; o.pid = s.svc; } return o; }).concat(tools);
+  SEEN.WORKS = SEEN.SAMPLES.map(function(s){ var o = {img:s.img, ext:'jpg', title:s.title, desc:s.desc, svc:s.svc}; if (s.live) o.live = s.live; if (s.hide) o.hide = 1; if (s.real) o.real = true; if (s.pages) { o.pages = s.pages; o.pid = s.svc; } return o; }).concat(tools);
   SEEN.SERVICES.forEach(function(s){ if (SEEN.SAMPLES.some(function(x){ return x.svc===s.id; })) s.sample = 's-'+s.id; });
 })();
