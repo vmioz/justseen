@@ -4,8 +4,9 @@ SEEN.SAMPLES = [
 "img": "s-research",
 "ext": "jpg",
 "svc": "research",
-"title": "بحث جامعي بمراجع حقيقية",
-"desc": "غلاف وإطار نظري وجداول وتوثيق APA 7"
+"title": "بحث: نظرية حارس البوابة",
+"desc": "غلاف بشعار الجامعة، وتطبيقات، ومراجع موثقة في آخره",
+"pages": 4
 },
 {
 "img": "s-presentations",
@@ -18,16 +19,17 @@ SEEN.SAMPLES = [
 "img": "s-cv",
 "ext": "jpg",
 "svc": "cv",
-"title": "سيرة ذاتية بالعربي والإنجليزي",
-"desc": "عمود واحد وإنجازات بالأرقام، تقراها أنظمة التوظيف"
+"title": "سيرتين: محاسب وأخصائية موارد بشرية",
+"desc": "عمود واحد وإنجازات بالأرقام، تقراها أنظمة التوظيف",
+"pages": 2
 },
 {
 "img": "s-full-website",
 "ext": "jpg",
 "svc": "full-website",
-"title": "موقع متكامل لكوفي «مدار»",
-"desc": "موقع بعدة أقسام بمنيو تفاعلي وفروع بدوام حي وعروض وتقييمات على الجوال والكمبيوتر",
-"live": "works/interactive-demo.html"
+"title": "موقع متجر كيك",
+"desc": "الزبونة تصمم كيكتها وتختار يومها وتطلب من الموقع",
+"live": "demo:cake"
 },
 {
 "img": "s-poster",
@@ -48,7 +50,9 @@ SEEN.SAMPLES = [
 "ext": "jpg",
 "svc": "homework",
 "title": "حل واجب إحصاء خطوة بخطوة",
-"desc": "معطيات وقانون ورسم وتفسير للناتج"
+"desc": "معطيات وقانون ورسم وتفسير للناتج",
+"hide": 1,
+"pages": 2
 },
 {
 "img": "s-tech-projects",
@@ -69,7 +73,8 @@ SEEN.SAMPLES = [
 "ext": "jpg",
 "svc": "stats-analysis",
 "title": "تحليل إحصائي لاستبانة",
-"desc": "جداول بتنسيق APA وتفسير مكتوب لكل نتيجة"
+"desc": "جداول بتنسيق APA وتفسير مكتوب لكل نتيجة",
+"pages": 1
 },
 {
 "img": "s-mind-maps",
@@ -83,14 +88,16 @@ SEEN.SAMPLES = [
 "ext": "jpg",
 "svc": "logo",
 "title": "شعار مقهى «رِواق»: 3 أفكار",
-"desc": "ثلاث اتجاهات مختلفة، وشكل المعتمد على الكوب والكرت"
+"desc": "ثلاث اتجاهات مختلفة، وشكل المعتمد على الكوب والكرت",
+"hide": 1
 },
 {
 "img": "s-internship-report",
 "ext": "jpg",
 "svc": "internship-report",
 "title": "تقرير التدريب الميداني",
-"desc": "غلاف ومهام أسبوعية وتحديات حسب نموذج الجامعة"
+"desc": "غلاف ومهام أسبوعية وتحديات حسب نموذج الجامعة",
+"pages": 2
 },
 {
 "img": "s-excel-dashboard",
@@ -111,7 +118,8 @@ SEEN.SAMPLES = [
 "ext": "jpg",
 "svc": "research-proposal",
 "title": "مقترح بحث لرسالة ماجستير",
-"desc": "أسئلة ومنهجية وجدول زمني حسب نموذج القسم"
+"desc": "أسئلة ومنهجية وجدول زمني حسب نموذج القسم",
+"pages": 2
 },
 {
 "img": "s-landing-page",
@@ -132,7 +140,8 @@ SEEN.SAMPLES = [
 "ext": "jpg",
 "svc": "course-projects",
 "title": "مشروع مقرر: خطة تسويقية",
-"desc": "غلاف مصمم وتحليل رباعي وميزانية ومؤشرات أداء"
+"desc": "غلاف مصمم وتحليل رباعي وميزانية ومؤشرات أداء",
+"pages": 2
 },
 {
 "img": "s-salla-store",
@@ -146,7 +155,8 @@ SEEN.SAMPLES = [
 "ext": "jpg",
 "svc": "interview",
 "title": "دليل تجهيز المقابلة",
-"desc": "أسئلة متوقعة وإجابات من خبرتك بطريقة الموقف والنتيجة"
+"desc": "أسئلة متوقعة وإجابات من خبرتك بطريقة الموقف والنتيجة",
+"pages": 1
 },
 {
 "img": "s-summaries",
@@ -167,14 +177,16 @@ SEEN.SAMPLES = [
 "ext": "jpg",
 "svc": "teacher-portfolio",
 "title": "ملف إنجاز معلمة علوم",
-"desc": "غلاف وصفحات إنجاز بشواهد وأثر بالأرقام"
+"desc": "غلاف وصفحات إنجاز بشواهد وأثر بالأرقام",
+"pages": 2
 },
 {
 "img": "s-sop",
 "ext": "jpg",
 "svc": "sop",
 "title": "خطاب نوايا لبرنامج ماجستير",
-"desc": "قصة شخصية مترابطة ومخصصة للبرنامج"
+"desc": "قصة شخصية مترابطة ومخصصة للبرنامج",
+"pages": 1
 },
 {
 "img": "s-auto-orders",
@@ -195,28 +207,32 @@ SEEN.SAMPLES = [
 "ext": "jpg",
 "svc": "translation",
 "title": "ترجمة مستخلص رسالة",
-"desc": "عربي وإنجليزي جنب بعض بنفس التنسيق والمصطلحات"
+"desc": "عربي وإنجليزي جنب بعض بنفس التنسيق والمصطلحات",
+"pages": 2
 },
 {
 "img": "s-content-plan",
 "ext": "jpg",
 "svc": "content-plan",
 "title": "خطة محتوى شهرية لمتجر عطور",
-"desc": "جدول شهر كامل بنوع كل منشور وفكرته ونصه"
+"desc": "جدول شهر كامل بنوع كل منشور وفكرته ونصه",
+"hide": 1
 },
 {
 "img": "s-worksheets",
 "ext": "jpg",
 "svc": "worksheets",
 "title": "أوراق عمل ملونة للأول الابتدائي",
-"desc": "تمارين واضحة بالصور، جاهزة للطباعة"
+"desc": "تمارين واضحة بالصور، جاهزة للطباعة",
+"pages": 2
 },
 {
 "img": "s-cover-letter",
 "ext": "jpg",
 "svc": "cover-letter",
 "title": "خطاب تعريفي مخصص لوظيفة",
-"desc": "كل فقرة ترد على متطلب في إعلان الوظيفة"
+"desc": "كل فقرة ترد على متطلب في إعلان الوظيفة",
+"pages": 1
 },
 {
 "img": "s-biz-brand-social",
@@ -259,7 +275,8 @@ SEEN.SAMPLES = [
 "ext": "jpg",
 "svc": "exams",
 "title": "اختبار فيزياء بنموذج إجابة",
-"desc": "أسئلة متدرجة وجدول مواصفات وتوزيع درجات"
+"desc": "أسئلة متدرجة وجدول مواصفات وتوزيع درجات",
+"pages": 2
 },
 {
 "img": "s-pitch-deck",
@@ -308,7 +325,8 @@ SEEN.SAMPLES = [
 "ext": "jpg",
 "svc": "lesson-plans",
 "title": "تحضير درس كامل",
-"desc": "أهداف وأنشطة وتقويم وزمن كل مرحلة، مع خطة الأسبوع"
+"desc": "أهداف وأنشطة وتقويم وزمن كل مرحلة، مع خطة الأسبوع",
+"pages": 1
 },
 {
 "img": "s-linkedin-content",
@@ -322,7 +340,8 @@ SEEN.SAMPLES = [
 "ext": "jpg",
 "svc": "feasibility",
 "title": "دراسة جدوى مبسطة لمغسلة سيارات",
-"desc": "التكاليف والأرباح ونقطة التعادل ومتى يرجع رأس المال"
+"desc": "التكاليف والأرباح ونقطة التعادل ومتى يرجع رأس المال",
+"pages": 1
 },
 {
 "img": "s-gradebook",
@@ -336,7 +355,8 @@ SEEN.SAMPLES = [
 "ext": "jpg",
 "svc": "survey",
 "title": "استبيان إلكتروني وتقرير نتائجه",
-"desc": "نموذج على الجوال وتقرير بالنسب والرسوم والتوصية"
+"desc": "نموذج على الجوال وتقرير بالنسب والرسوم والتوصية",
+"pages": 1
 },
 {
 "img": "s-auto-crm",
@@ -350,14 +370,16 @@ SEEN.SAMPLES = [
 "ext": "jpg",
 "svc": "report-template",
 "title": "مطبوعات رسمية بهوية الجهة",
-"desc": "خطاب وظرف وكرت بنفس الشكل، وقالب وورد تعبّيه بنفسك"
+"desc": "خطاب وظرف وكرت بنفس الشكل، وقالب وورد تعبّيه بنفسك",
+"pages": 1
 },
 {
 "img": "s-activity-report",
 "ext": "jpg",
 "svc": "activity-report",
 "title": "تقرير تنفيذ نشاط: أسبوع الشجرة",
-"desc": "أهداف وخطوات وصور وشواهد جاهزة للتوقيع"
+"desc": "أهداف وخطوات وصور وشواهد جاهزة للتوقيع",
+"pages": 1
 },
 {
 "img": "s-auto-reports",
@@ -371,11 +393,12 @@ SEEN.SAMPLES = [
 "ext": "jpg",
 "svc": "executive-summary",
 "title": "ملخص تنفيذي لتقرير سنوي",
-"desc": "تقرير من 40 صفحة في صفحة وحدة بالأرقام والتوصيات"
+"desc": "تقرير من 40 صفحة في صفحة وحدة بالأرقام والتوصيات",
+"pages": 1
 }
 ];
 (function(){
   var tools = SEEN.WORKS || [];
-  SEEN.WORKS = SEEN.SAMPLES.map(function(s){ var o = {img:s.img, ext:'jpg', title:s.title, desc:s.desc, svc:s.svc}; if (s.live) o.live = s.live; return o; }).concat(tools);
+  SEEN.WORKS = SEEN.SAMPLES.map(function(s){ var o = {img:s.img, ext:'jpg', title:s.title, desc:s.desc, svc:s.svc}; if (s.live) o.live = s.live; if (s.hide) o.hide = 1; if (s.pages) { o.pages = s.pages; o.pid = s.svc; } return o; }).concat(tools);
   SEEN.SERVICES.forEach(function(s){ if (SEEN.SAMPLES.some(function(x){ return x.svc===s.id; })) s.sample = 's-'+s.id; });
 })();

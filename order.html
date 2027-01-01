@@ -8,10 +8,10 @@
 <meta name="theme-color" content="#F7F3EC">
 <link rel="canonical" href="https://justseensa.com/order.html">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-192.png">
-<meta property="og:title" content="سلتك وطلبك | سين"><meta property="og:image" content="https://justseensa.com/og-image.jpg"><meta property="og:locale" content="ar_SA">
+<meta property="og:title" content="سلتك وطلبك | سين"><meta property="og:image" content="https://justseensa.com/share-2027.jpg"><meta property="og:locale" content="ar_SA">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=202612290033">
+<link rel="stylesheet" href="assets/site.css?v=202701010345">
 <script>document.documentElement.classList.add('js')</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JFNHEZNBXT"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-JFNHEZNBXT');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me"]');if(a)gtag('event','whatsapp_click',{link_text:(a.textContent||'').trim().slice(0,60),page_path:location.pathname});},true);</script>
@@ -268,16 +268,16 @@ aside.sum{position:sticky;top:92px;padding:22px;display:flex;flex-direction:colu
 </main>
 <div class="toast" id="toast"></div>
 
-<script src="assets/config.js?v=202612290033"></script>
-<script src="assets/catalog.js?v=202612290033"></script>
-<script src="assets/details.js?v=202612290033"></script>
-<script src="assets/cart.js?v=202612290033"></script>
+<script src="assets/config.js?v=202701010345"></script>
+<script src="assets/catalog.js?v=202701010345"></script>
+<script src="assets/details.js?v=202701010345"></script>
+<script src="assets/cart.js?v=202701010345"></script>
 <script>
 (()=>{
 const $=s=>document.querySelector(s), S=window.SEEN, C=S.cart, DB=S.dbReady();
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const CUSTOM={id:'custom',name:'طلب خاص',desc:'شي مو موجود في القائمة',price:0,icon:'sparkle',cat:'other',quote:true};
-const ALL=[...S.SERVICES,...S.PACKAGES.map(p=>({...p,icon:'layers',pkg:true,cat:'pkg',desc:p.items.slice(0,2).join('، ')})),CUSTOM];
+const ALL=[...S.SERVICES,...S.PACKAGES.map(p=>({...p,icon:'layers',pkg:true,cat:'pkg',desc:p.desc||p.items.slice(0,2).join('، ')})),CUSTOM];
 const byId=id=>ALL.find(s=>s.id===id);
 let lang='ar', files=[], step=1, curCat='all', deadline='', whenMode='asap';
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2200);};
@@ -302,7 +302,7 @@ $('#cats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(
 let svcQ='';
 $('#svcSearch').addEventListener('input',e=>{svcQ=e.target.value.trim().toLowerCase();renderPick();});
 function renderPick(){
-  const list=ALL.filter(s=>(curCat==='all'||s.cat===curCat||s.id==='custom')&&(!svcQ||(s.name+' '+(s.desc||'')).toLowerCase().includes(svcQ)));
+  const list=ALL.filter(s=>(curCat==='all'||s.cat===curCat||s.id==='custom')&&(!svcQ||(s.name+' '+(s.desc||'')+' '+(s.kw||'')).toLowerCase().includes(svcQ)));
   $('#pick').innerHTML=list.length?list.map(s=>`<button type="button" role="checkbox" class="opt${s.pkg?' pkg':''}" data-id="${s.id}" aria-checked="${C.has(s.id)}"><i>${S.svg(s.icon)}</i><span class="tx"><b>${esc(s.name)}</b><small>${priceLabel(s)}</small></span><span class="ck">✓</span></button>`).join(''):'<p style="grid-column:1/-1;text-align:center;color:var(--muted);padding:16px">ما لقينا خدمة بهالاسم — جرّب كلمة ثانية أو اختر «طلب خاص»</p>';
 }
 $('#pick').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const id=b.dataset.id;
@@ -480,6 +480,6 @@ renderAll(); setWhen('asap');
 const preC=new URLSearchParams(location.search).get('coupon'); if(preC){ $('#cpn').value=preC; applyCpn(preC); }
 })();
 </script>
-<script src="assets/stats.js?v=202612290033" defer></script>
+<script src="assets/stats.js?v=202701010345" defer></script>
 </body>
 </html>
