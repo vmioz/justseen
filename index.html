@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="works/hero-1.webp" fetchpriority="high">
-<link rel="stylesheet" href="assets/site.css?v=202701010353">
+<link rel="stylesheet" href="assets/site.css?v=202701012344">
 <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('seen-lang')==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr'}}catch(e){}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JFNHEZNBXT"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-JFNHEZNBXT');
@@ -540,10 +540,11 @@ html[dir="ltr"] .marquee .track{animation-name:mq-l}@keyframes mq-l{to{transform
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="assets/config.js?v=202701010353"></script>
-<script src="assets/catalog.js?v=202701010353"></script>
-<script src="assets/cart.js?v=202701010353"></script>
-<script src="assets/samples.js?v=202701010353"></script>
+<script src="assets/config.js?v=202701012344"></script>
+<script src="assets/catalog.js?v=202701012344"></script>
+<script src="assets/site-set.js?v=202701012344"></script>
+<script src="assets/cart.js?v=202701012344"></script>
+<script src="assets/samples.js?v=202701012344"></script>
 <script>
 (()=>{
 const $=s=>document.querySelector(s), S=window.SEEN;
@@ -570,7 +571,7 @@ const waA=(s,cls,label)=>`<a class="${cls}" href="${S.waOrder(s,L==='en')}" data
 /* ===== الشريط ===== */
 /* شريط خفيف: 12 خدمة بس. قبل كان فيه كل الخدمات بعرض 23 ألف بكسل، وهذا يعلّق الجوال */
 const MQ=['homework','research','course-projects','presentations','cv','summaries','tech-projects','stats-analysis','linkedin','teacher-portfolio','logo','full-website'];
-function renderMarquee(){ const html=MQ.map(i=>S.SERVICES.find(s=>s.id===i)).filter(Boolean).map(s=>`<span>${L==='en'?s.en[0]:s.name}</span>`).join(''), m=$('#mq'); m.innerHTML=html.repeat(innerWidth>1500?4:2);
+function renderMarquee(){ const html=MQ.map(i=>S.SERVICES.find(s=>s.id===i&&!s.hidden)).filter(Boolean).map(s=>`<span>${L==='en'?s.en[0]:s.name}</span>`).join(''), m=$('#mq'); m.innerHTML=html.repeat(innerWidth>1500?4:2);
   const set=()=>{m.style.animationDuration=Math.round(m.scrollWidth/2/42)+'s';}; set(); document.fonts&&document.fonts.ready.then(set);
   if(!m._io&&'IntersectionObserver' in window){m._io=new IntersectionObserver(e=>m.parentElement.classList.toggle('off',!e[0].isIntersecting)); m._io.observe(m.parentElement);} }
 
@@ -586,7 +587,7 @@ let cur='all', showAll=false, query='';
 const CARTI='<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12z M6 6 5 3H2"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>';
 const FIRST=matchMedia('(max-width:620px)').matches?4:9;
 function renderFilters(){
-  const list=[['all',t('الكل','All'),S.SERVICES.length],...Object.entries(S.CATS).map(([k,c])=>[k,L==='en'?c[1]:c[0],S.SERVICES.filter(s=>s.cat===k).length])];
+  const list=[['all',t('الكل','All'),S.SERVICES.filter(s=>!s.hidden).length],...Object.entries(S.CATS).map(([k,c])=>[k,L==='en'?c[1]:c[0],S.SERVICES.filter(s=>s.cat===k&&!s.hidden).length])];
   $('#filters').innerHTML=list.map(([k,n,c])=>`<button class="chip" data-f="${k}" aria-pressed="${k===cur}">${n} <span class="n">${c}</span></button>`).join('');
 }
 $('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]'); if(!b)return; cur=b.dataset.f; showAll=cur!=='all'; renderServices();});
@@ -596,12 +597,12 @@ function renderServices(){
   $('#svcH').textContent=cur==='all'||query?t('كل اللي تحتاجه في مكان واحد','Everything you need in one place'):L==='en'?S.CATS[cur][1]+' services':'خدمات '+S.CATS[cur][0];
   let list=S.SERVICES.filter(s=>cur==='all'||s.cat===cur);
   if(query) list=S.SERVICES.filter(s=>(s.name+' '+s.desc+' '+(s.kw||'')+' '+s.en.join(' ')).toLowerCase().includes(query));
-  const rk=x=>{const i=S.TOP.indexOf(x.id); return i<0?99:i;}; list=[...list].sort((a,b)=>rk(a)-rk(b));
+  list=list.filter(s=>!s.hidden).sort((a,b)=>S.rank(a)-S.rank(b));
   const lim=!showAll&&!query&&list.length>FIRST;
   const shown=lim?list.slice(0,FIRST):list;
   $('#grid').innerHTML=shown.length?shown.map(s=>{
     const nm=L==='en'?s.en[0]:s.name, ds=L==='en'?s.en[1]:s.desc;
-    const tag=s.hot?`<span class="tag">${t('الأكثر طلبًا','Best seller')}</span>`:'';
+    const tag=s.tag?`<span class="tag">${S.tagOf(s,L==='en')}</span>`:'';
     return `<article class="svc"><div class="top"><span class="ic">${ICO(s.icon)}</span>${tag}</div>
       <h3>${nm}</h3><p>${ds}</p>
       ${s.sample?`<button class="sample" data-sample="${s.sample}">${ICO('eye')} ${t('شوف نموذج','See a sample')}</button>`:''}
@@ -647,12 +648,12 @@ $('#credDoc').addEventListener('click',e=>openLb([{img:'freelance-doc',noOrder:1
 
 /* ===== الباقات ===== */
 function renderPkgs(){
-  const cards=[...S.PACKAGES].sort((a,b)=>!!b.hot-!!a.hot).map(p=>{const nm=L==='en'?p.en[0]:p.name, items=L==='en'?p.en[1]:p.items, ds=L==='en'?p.en[2]:p.desc;
-    return `<div class="pkg${p.hot?' feat':''}">${p.hot?`<span class="tag ribbon">${t('نرشّحها لك','Our pick')}</span>`:''}
+  const cards=S.PACKAGES.filter(p=>!p.hidden).sort((a,b)=>S.rank(a)-S.rank(b)||!!b.tag-!!a.tag).map(p=>{const nm=L==='en'?p.en[0]:p.name, items=L==='en'?p.en[1]:p.items, ds=L==='en'?p.en[2]:p.desc;
+    return `<div class="pkg${p.tag==='pick'||p.tag==='best'?' feat':''}">${p.tag?`<span class="tag ribbon">${S.tagOf(p,L==='en')}</span>`:''}
     <h3>${nm}</h3>${ds?`<p class="pd">${ds}</p>`:''}<div class="pr">${p.from?`<span>${t('تبدأ من','From')}</span>`:''}<b>${p.price}</b><span>${t('ر.س','SAR')}</span></div>${p.was?`<span class="alone">${t(`لو طلبت خدماتها متفرقة: ${p.was} ر.س`,`Ordered separately: ${p.was} SAR`)}</span><span class="save">${t('وفّر','Save')} ${p.was-p.price} ${t('ر.س','SAR')}</span>`:''}
     <ul>${items.map(i=>`<li>${ICO('check')}<span>${i}</span></li>`).join('')}</ul>
-    ${waA(p,'btn '+(p.hot?'btn-gold':'btn-primary'),t('اطلب الباقة','Order package'))}${p.page?`<a class="det" href="${p.page}">${t('تفاصيل الباقة','Package details')}</a>`:''}</div>`;});
-  const fw=S.SERVICES.find(s=>s.id==='full-website');
+    ${waA(p,'btn '+(p.tag==='pick'||p.tag==='best'?'btn-gold':'btn-primary'),t('اطلب الباقة','Order package'))}${p.page?`<a class="det" href="${p.page}">${t('تفاصيل الباقة','Package details')}</a>`:''}</div>`;});
+  const fw=S.SERVICES.find(s=>s.id==='full-website'&&!s.hidden);
   if(fw){
     const pr=S.dp(fw.price), save=fw.price-pr;
     const fwItems=L==='en'
@@ -710,6 +711,7 @@ let io; function observe(){ if(!('IntersectionObserver' in window)){document.que
   document.querySelectorAll('.rv:not(.in)').forEach(e=>io.observe(e)); }
 
 function renderPromo(){ const el=$('#promo'); el.hidden=!S.DISCOUNT; if(!S.DISCOUNT) return; const left=Math.ceil((Date.parse(S.DISCOUNT_END)-Date.now())/864e5); const when=left<=1?'ينتهي الليلة':left===2?'باقي يومين':`باقي ${left} أيام`; el.innerHTML=t(`🎉 عرض الافتتاح: خصم <b>${S.DISCOUNT}%</b> على كل الخدمات لين الخميس 3 ديسمبر · ${when}`,`🎉 Opening offer: <b>${S.DISCOUNT}% off</b> every service until Thursday 3 December`); }
+addEventListener('seen:set',()=>{renderMarquee(); renderServices(); renderPkgs(); S.paintCart&&S.paintCart();}); /* تغيير من إدارة سين */
 function renderAll(){ renderPromo(); setWa(); renderMarquee(); renderAud(); renderServices(); renderWorks(); renderPkgs(); renderReviews(); S.paintCart&&S.paintCart(); }
 applyLang(); observe(); loadReviews();
 { const f=$('.fab'); if('IntersectionObserver' in window) new IntersectionObserver(e=>f.classList.toggle('off',e[0].isIntersecting),{rootMargin:'-35% 0px -35% 0px'}).observe($('#services')); }
@@ -724,6 +726,6 @@ applyLang(); observe(); loadReviews();
 })();
 </script>
 <script src="assets/demo.js" defer></script>
-<script src="assets/stats.js?v=202701010353" defer></script>
+<script src="assets/stats.js?v=202701012344" defer></script>
 </body>
 </html>

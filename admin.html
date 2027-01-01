@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-admin>
 <head>
 <meta charset="utf-8">
 <title>إدارة سين</title>
@@ -10,7 +10,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=202701010353">
+<link rel="stylesheet" href="assets/site.css?v=202701012344">
 <style>
 body{background:#F3EFE7}
 .bar{background:var(--ink);color:#fff;position:sticky;top:0;z-index:30;padding-top:env(safe-area-inset-top)}
@@ -109,13 +109,26 @@ pre.sql{background:var(--ink);color:#E2C27E;padding:12px;border-radius:12px;dire
 .pay-prev{background:var(--bg);border:1px dashed var(--line);border-radius:12px;padding:12px 14px;font-size:13.5px;white-space:pre-wrap;line-height:1.7;color:var(--ink)}
 .pay-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
 .pay-card h4{margin:0 0 10px;font-size:14.5px;display:flex;align-items:center;justify-content:space-between}
+
+.st{max-width:860px}.st-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}.st-h b{font-family:var(--f-head);font-size:20px;display:block}.st-h small{color:var(--muted);font-size:13.5px}
+.st-s{font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap;padding-top:6px}.st-s.ok{color:var(--ok)}.st-s.err{color:var(--err);white-space:normal}
+.st-t{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}.st-t .inp{flex:1;min-width:150px;border-radius:999px;padding:10px 16px}.st-k{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px}.st-k button{all:unset;cursor:pointer;padding:7px 14px;border-radius:9px;font-weight:600;font-size:14px;color:var(--muted)}.st-k button.on{background:var(--ink);color:#fff}
+#stList ul{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden}#stList li{display:grid;grid-template-columns:26px minmax(0,1fr) 150px auto auto;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);transition:background .4s}#stList li:last-child{border:0}#stList li.hit{background:#F6EFD9}
+#stList .no{color:var(--muted);font-size:13px;text-align:center}#stList .nm b{font-weight:600;font-size:15px;display:block}#stList .nm small{color:var(--muted);font-size:12.5px}#stList .nm em{display:block;font-style:normal;color:#9a5b12;font-size:12.5px;line-height:1.5}#stList li.off .nm,#stList li.off .no{opacity:.45}
+#stList select{width:100%;font:inherit;font-size:14px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.mv{display:flex;gap:4px}.mv button{all:unset;cursor:pointer;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);text-align:center;font-size:16px;color:var(--ink);box-sizing:border-box;line-height:34px}.mv button:disabled{opacity:.28;cursor:default}.mv button:focus-visible,.st-k button:focus-visible{outline:2px solid var(--gold)}
+.sw{position:relative;display:block;width:46px;height:28px;cursor:pointer}.sw input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;width:100%;height:100%}.sw i{position:absolute;inset:0;border-radius:99px;background:#C9CFCB;pointer-events:none;transition:background .2s}.sw i::after{content:"";position:absolute;top:3px;right:21px;width:22px;height:22px;border-radius:50%;background:#fff;transition:right .2s}.sw input:checked+i{background:var(--ok)}.sw input:checked+i::after{right:3px}.sw input:focus-visible+i{outline:2px solid var(--gold);outline-offset:2px}
+#stList li.cut{display:block;text-align:center;font-size:12.5px;color:#8a6a24;background:#FAF4E3;padding:7px}
+@media (max-width:640px){.bar .wrap{gap:8px;padding-inline:12px}.bar .who{gap:5px}.bar .who .btn,.bar .who .bell{padding:6px 8px;font-size:12px}.st-t .inp{order:3;flex-basis:100%}.st-t #stU{margin-inline-start:auto}#stList .sw{justify-self:end}#stList li{grid-template-columns:22px minmax(0,1fr) auto;gap:8px 10px;padding:12px}#stList .sw{grid-row:1;grid-column:3}#stList .nm{grid-row:1;grid-column:2}#stList .no{grid-row:1}#stList select{grid-column:1/3;grid-row:2}#stList .mv{grid-column:3;grid-row:2}.mv button{width:38px;height:38px;line-height:36px}#stList select{font-size:16px}}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <div class="toast" id="toast"></div>
-<script src="assets/config.js?v=202701010353"></script>
-<script src="assets/catalog.js?v=202701010353"></script>
+<script src="assets/config.js?v=202701012344"></script>
+<script src="assets/catalog.js?v=202701012344"></script>
+<script src="assets/site-set.js?v=202701012344"></script>
+<script src="assets/site-tab.js?v=202701012344"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 (async()=>{
@@ -186,7 +199,7 @@ function shell(){
   app.innerHTML=`<header class="bar"><div class="wrap w"><a class="logo" href="index.html" target="_blank"><img src="logo.png" alt="" width="36" height="36"><b>إدارة سين</b></a>
     <div class="who"><span dir="ltr">${esc(user.email)}</span><button class="btn btn-ghost btn-sm" id="payCfgTop" title="ترتيب بيانات التحويل">💳 بيانات التحويل</button><button class="bell" id="bell" hidden title="فعّل التنبيهات">🔔<span class="t"> فعّل التنبيهات</span></button><button class="btn btn-ghost btn-sm" id="rf">تحديث</button><button class="btn btn-ghost btn-sm" id="lo">خروج</button></div></div></header>
   <main class="wrap w" style="padding-bottom:60px"><div class="stats" id="stats"></div>
-  <div class="tabs"><button data-t="orders" class="on">الطلبات <span class="n" id="newN" hidden></span></button><button data-t="customers">العملاء</button><button data-t="visits">الزوار</button><button data-t="checks">الفحوصات <span class="n" id="ckN" hidden></span></button><button data-t="stats">الإحصائيات</button><button data-t="reviews">التقييمات <span class="n" id="rvN" hidden></span></button><button data-t="coupons">أكواد الخصم</button><button data-t="links">روابط الموقع</button></div><div id="body"></div></main><div id="dr"></div><div id="dr2"></div>`;
+  <div class="tabs"><button data-t="orders" class="on">الطلبات <span class="n" id="newN" hidden></span></button><button data-t="customers">العملاء</button><button data-t="visits">الزوار</button><button data-t="checks">الفحوصات <span class="n" id="ckN" hidden></span></button><button data-t="stats">الإحصائيات</button><button data-t="site">الموقع</button><button data-t="reviews">التقييمات <span class="n" id="rvN" hidden></span></button><button data-t="coupons">أكواد الخصم</button><button data-t="links">روابط الموقع</button></div><div id="body"></div></main><div id="dr"></div><div id="dr2"></div>`;
   document.getElementById('lo').onclick=async()=>{await sb.auth.signOut();loginView();};
   document.getElementById('rf').onclick=()=>load().then(()=>toast('تم التحديث'));
   document.getElementById('payCfgTop').onclick=()=>openPaySettings();
@@ -237,7 +250,11 @@ function stats(){
   const pend=tab==='reviews'?0:rvNew().length, n=document.getElementById('rvN'); n.hidden=!pend; n.textContent=pend; n.title='تقييمات جديدة ما شفتها';
 }
 function goTab(t){tab=t;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x.dataset.t===t));render();}
-function render(){ ({orders:renderOrders,customers:renderCustomers,visits:renderVisits,checks:renderChecks,stats:renderStats,coupons:renderCoupons,links:renderLinks,reviews:renderReviews})[tab](); }
+function render(){ ({orders:renderOrders,customers:renderCustomers,visits:renderVisits,checks:renderChecks,stats:renderStats,coupons:renderCoupons,links:renderLinks,reviews:renderReviews,site:renderSite})[tab](); }
+function renderSite(){ const b=document.getElementById('body'); if(document.getElementById('stList')) return; /* التحديث التلقائي ما يخرّب اللي تعدّله */
+  b.onclick=b.onchange=b.oninput=null; b.innerHTML='<div id="stBox"></div>';
+  const counts={}; ORD.filter(o=>o.status!=='cancelled').forEach(o=>(Array.isArray(o.items)&&o.items.length?o.items:[{name:o.service_name}]).forEach(x=>{if(x.name)counts[x.name]=(counts[x.name]||0)+1;}));
+  window.SEEN_SITE_TAB(document.getElementById('stBox'),{counts,toast,load:()=>S.fetchSet(),save:async v=>{const {error}=await sb.from('site_settings').upsert({key:'services',value:v}); if(error) throw new Error(error.message); S.cacheSet(v);}}); }
 function renderStats(){
   const now=new Date(), d30=Date.now()-30*864e5, ok=o=>o.status!=='cancelled';
   const last=ORD.filter(o=>new Date(o.created_at).getTime()>d30);
